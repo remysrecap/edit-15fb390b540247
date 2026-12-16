@@ -1457,6 +1457,29 @@ footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
 }
 .refpic{outline:1px solid rgba(26,33,22,.067);outline-offset:-1px}
 @media(min-resolution:2dppx){:root{--hairline:inset 0 0 0 .5px rgba(26,33,22,.105)}}
+/* Preserve the settings glyph at widths that used to hide the text nav's icons. */
+#collectionTabs #settings .gearMark svg{display:block}
+#collectionTabs #settings[data-sync]::after{content:none}
+#settings[data-sync] .gearMark::after{content:"";position:absolute;top:-2px;right:-3px;width:7px;height:7px;border-radius:50%;background:#69915c;box-shadow:0 0 0 1.5px #fff}
+#settings[data-sync=pending] .gearMark::after{background:#d0932a}
+#settings[data-sync=error] .gearMark::after{background:#b84835}
+#searchBox:placeholder-shown::-webkit-search-cancel-button{display:none}
+@media(max-width:620px){
+ #browse::before{inset-inline:-16px}
+ #tools .searchGroup:has(input:focus:not(:placeholder-shown)) #categoryValue{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+ #tools .searchGroup:has(input:focus:not(:placeholder-shown)) #pieceTypes #categoryTrigger{padding-inline:12px}
+}
+@media(max-width:389px){
+ #tools .searchGroup #searchBox::placeholder{font-size:.9rem;letter-spacing:0}
+ #tools .searchGroup #pieceTypes #categoryTrigger{padding-inline:9px;gap:5px;font-size:.82rem}
+ #tools .searchGroup .search{padding-inline:9px 3px;gap:5px}
+ #tools #pieceTypes{max-width:49%}
+}
+@media(max-width:345px){
+ #tools #pieceTypes{max-width:50%}
+ #tools .searchGroup #pieceTypes #categoryTrigger{padding-inline:7px;gap:4px;font-size:.8rem}
+ #tools .searchGroup #searchBox::placeholder{font-size:.82rem}
+}
 
 .staticPiece{min-width:0}.staticPiece .pic{display:block}.staticPiece .name{margin-top:8px}
 .pic img,.focus img{mix-blend-mode:normal}
