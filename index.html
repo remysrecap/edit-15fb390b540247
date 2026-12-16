@@ -823,24 +823,6 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
  .tools .search:focus-within #count{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 }
 
-.swipeDock{
- position:fixed;z-index:3;inset:auto 0 0;display:flex;justify-content:center;align-items:flex-end;
- padding:40px 0 calc(20px + env(safe-area-inset-bottom,0px));pointer-events:none;
- background:linear-gradient(to bottom,rgba(250,249,245,0),rgba(250,249,245,.48) 39%,rgba(250,249,245,.91) 82%,var(--paper));
-}
-#swipeFab{
- pointer-events:auto;height:50px;padding:0 21px 0 18px;
- color:white;background:var(--olive);gap:9px;border:1px solid #ffffff30;border-radius:99px;
- font-size:.94rem;font-weight:550;box-shadow:0 2px 7px #26301d22,0 8px 26px #26301d30;
-}
-#swipeFab svg{width:21px;height:21px;stroke-width:1.65}
-#swipeFab:active{transform:scale(.96)}
-@media(hover:hover){#swipeFab:hover{background:#303c24}}
-@media(max-width:720px){
- .swipeDock{padding:31px 0 calc(14px + env(safe-area-inset-bottom,0px))}
- #swipeFab{height:48px;padding:0 17px 0 15px;font-size:.9rem}
-}
-.swipeDock:has(#swipeFab[hidden]),body:has(#filters:not([hidden]),dialog[open],#searchBox:focus,#bedFit input:focus,.paletteButton[aria-expanded=true]) .swipeDock{visibility:hidden}
 #swipeMode{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:none;inset:0;border-radius:0;margin:0;overflow:hidden;background:#f4f3ed;overscroll-behavior:none}
 #swipeMode::backdrop{background:#f4f3ed}
 #swipeMode[open]{display:grid;place-items:center}
@@ -995,7 +977,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .pickerBox{position:absolute;display:flex;flex-direction:column;width:min(348px,calc(100vw - 24px));max-height:min(var(--room,72dvh),650px);border-radius:20px;background:#fffefa;box-shadow:0 0 0 1px #2625180a,0 8px 34px #191b151f,0 2px 6px #1a1b1210;overflow:hidden;transform-origin:top right;opacity:0;transform:translateY(-5px) scale(.975);transition:transform .135s ease-in,opacity .12s ease-in}
 .pickerBox[data-root=sorting]{width:min(290px,calc(100vw - 24px))}
 .pickerBox[data-root=category]{transform-origin:top left}
-.pickerBox[data-root=filters]{width:min(390px,calc(100vw - 24px));height:min(527px,var(--room,72dvh))}
+.pickerBox[data-root=filters]{width:min(390px,calc(100vw - 24px));height:min(582px,var(--room,72dvh))}
 #picker.isOpen .pickerBox{transform:none;opacity:1;transition:transform .2s cubic-bezier(.18,.77,.24,1.06),opacity .15s}
 .pickerTop{display:flex;align-items:center;gap:8px;position:relative;flex:none;padding:12px 12px 8px 20px;user-select:none;-webkit-user-select:none}
 #pickerHeading{font:normal 1.6rem/1.2 var(--serif);letter-spacing:-.04em}
@@ -1030,7 +1012,7 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media(max-width:720px){
  #picker::before{background:rgba(22,25,17,.38);transition:opacity .23s ease}
  #picker .pickerBox{left:0;right:0;bottom:0;width:100%;height:auto;max-height:calc(90dvh - env(safe-area-inset-top,0px));border-radius:24px 24px 0 0;padding:0 4px max(10px,env(safe-area-inset-bottom,0px));opacity:1;transform:translate3d(0,103%,0);transition:transform .23s cubic-bezier(.42,0,.84,.42);box-shadow:0 -4px 32px #18191014}
- #picker .pickerBox[data-root=filters]{height:calc(572px + env(safe-area-inset-bottom,0px))}
+ #picker .pickerBox[data-root=filters]{height:calc(630px + env(safe-area-inset-bottom,0px))}
  #picker.isOpen .pickerBox{transform:translate3d(0,0,0);transition:transform .33s cubic-bezier(.2,.85,.24,1)}
  #picker .pickerBox[data-pulling]{transition:none}
  .pickerTop{padding:20px 10px 8px 17px;touch-action:none}
@@ -1137,20 +1119,13 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 body{letter-spacing:.014em;-webkit-font-smoothing:antialiased}
 button,input,textarea,a{letter-spacing:inherit}
 h1,h2,h3,#pickerHeading,.deckDescription h2,#dialogTitle,#profileTitle{font-family:var(--serif);font-weight:420;letter-spacing:-.016em;line-height:1.14}
-#masthead{border-top:3px solid var(--olive);border-bottom-color:#e6e6e6}
 .identity{font:450 1.31rem/1 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.135em;color:#242420}
-.identity .mark{width:26px;height:31px}
 .identity:hover,nav button:hover{color:var(--olive)}
 .identity span{transform:scaleX(1.06);transform-origin:left center}
-nav button,.top nav .navPlans{font-size:.86rem;text-transform:uppercase;letter-spacing:.045em;font-weight:430;color:#363833}
-nav button[aria-pressed=true]{font-weight:550}
-nav button[aria-pressed=true]::after{height:2px}
-nav span{line-height:1;letter-spacing:0;background:#f0f0ed;font-weight:460}
 #tools{--field:#efefee}
 #tools .search,#tools :is(.sort,#filterbtn):not([data-active=true]):not([aria-expanded=true]){border-color:transparent}
 #tools .search input{font-weight:400;letter-spacing:.02em}
 #tools .search #count{color:#75766f;letter-spacing:.015em}
-#categoryTrigger:not([data-active=true]):not([aria-expanded=true]),#tools #start:not([aria-pressed=true]){background:#fff;border-color:#d4d4d1;color:var(--ink)}
 #categoryTrigger,#tools #start{font-weight:470;letter-spacing:.01em}
 @media(hover:hover) and (pointer:fine){
  #tools .search:hover,#tools #categoryTrigger:not([aria-expanded=true]):hover,#tools #start:not([aria-pressed=true]):hover,#tools :is(.sort,#filterbtn):not([data-active=true]):not([aria-expanded=true]):hover{border-color:#b0b1a8;background-color:#f5f5f3}
@@ -1181,8 +1156,6 @@ nav span{line-height:1;letter-spacing:0;background:#f0f0ed;font-weight:460}
 @media(hover:hover) and (pointer:fine){.pic:hover .viewHint{opacity:1;transform:none}}
 .pic:focus-visible .viewHint{opacity:1;transform:none}
 @container(max-width:158px){.pic .viewHint{padding-inline:9px;left:6px;gap:2px;font-size:.74rem}.pic .viewHint svg{display:none}}
-.swipeDock{background:linear-gradient(180deg,#fff0,#ffffff7a 40%,#ffffffeb 87%,#fff)}
-#swipeFab{font-size:.94rem;letter-spacing:.018em;font-weight:500}
 #swipeMode,#swipeMode::backdrop{background:#f4f4f1}
 #swipeCard,#deckBehind,.pickerBox,.decisionRow #swipeInfo,.decisionRow #swipeNo{background:#fff}
 #swipeCard,#deckBehind{border-radius:17px}
@@ -1198,26 +1171,19 @@ nav span{line-height:1;letter-spacing:0;background:#f0f0ed;font-weight:460}
 .pickerBox[data-root=filters]:not([data-view=filters]){height:min(var(--option-height),var(--room,72dvh))}
 #picker.isOpen .pickerBox[data-root=filters]{transition:transform .2s cubic-bezier(.18,.77,.24,1.06),opacity .15s,height .22s cubic-bezier(.22,.74,.24,1)}
 @media(max-width:1000px){
- .top nav button,.top nav .navPlans{font-size:.8rem;letter-spacing:.035em}
  .identity{font-size:1.14rem;letter-spacing:.095em}
 }
 @media(max-width:850px){
  .top .identity{font-size:1rem;gap:6px}
  .top .identity .mark{width:23px;height:26px}
- .top nav{gap:11px}
- .top nav button,.top nav .navPlans{font-size:.76rem}
 }
 @media(max-width:720px){
  #masthead{border-top:0}
- .top nav{gap:clamp(12px,3.6vw,22px)}
- .top nav button,.top nav .navPlans{font-size:.79rem;letter-spacing:.035em;gap:5px}
  #pickerHeading{font-size:1.7rem}
  #picker .pickerBox[data-root=filters]:not([data-view=filters]){height:min(calc(var(--option-height) + 18px + env(safe-area-inset-bottom,0px)),calc(90dvh - env(safe-area-inset-top,0px)))}
  #picker.isOpen .pickerBox[data-root=filters]{transition:transform .33s cubic-bezier(.2,.85,.24,1),height .245s cubic-bezier(.24,.77,.27,1)}
  #picker.isOpen .pickerBox[data-pulling]{transition:none}
 }
-@media(max-width:394px){.top nav button,.top nav .navPlans{font-size:.756rem;letter-spacing:.027em;gap:4px}}
-@media(max-width:374px){.top nav button,.top nav .navPlans{font-size:.715rem;letter-spacing:.015em;gap:3px}.top nav{gap:10px}}
 @media(prefers-reduced-motion:reduce){
  #picker.isOpen .pickerBox[data-root=filters]{transition:none}
  #cards .pieceControls button::before,#cards .pieceControls button svg,.pic .viewHint{transition:none!important;transform:none!important}
@@ -1230,11 +1196,6 @@ svg .activeIcon{display:none}
 #cards .pieceControls .save{--nudge:-4px}
 #cards .pieceControls .dislike{--nudge:4px}
 #cards .pieceControls :is(.save,.dislike) svg,#cards .pieceControls :is(.save,.dislike)::before,#cards .pieceControls .votePulse{translate:var(--nudge) 0}
-#masthead{border-bottom:0}
-#browse{background:transparent}
-#browse::before{inset:0 -2% -26px;pointer-events:none;background:linear-gradient(to bottom,#fff 0,#fff calc(100% - 38px),rgba(255,255,255,.93) calc(100% - 29px),rgba(255,255,255,.58) calc(100% - 17px),rgba(255,255,255,0));transition:bottom .18s}
-#browse:not([data-stuck])::before{bottom:0;background:#fff}
-@media(prefers-reduced-motion:reduce){#browse::before{transition:none}}
 
 /* Only the space outside the fitted photo gets a defocused background. */
 #cards .pic[data-fill],.deckPhoto[data-fill],.focus button[data-fill],.largephoto[data-fill]{isolation:isolate;overflow:hidden}
@@ -1296,6 +1257,109 @@ svg .activeIcon{display:none}
  #modal .details .focus{height:65dvh;min-height:155px}
  #modal .details .actions{padding-block:7px calc(7px + env(safe-area-inset-bottom,0px))}
 }
+
+/* The fade stays inside the toolbar gutter, so it never moves over the first row. */
+:root{--mast:0px;--tab-offset:calc(22px + env(safe-area-inset-bottom,0px));--tab-height:62px}
+html{scroll-padding-block:calc(var(--toolbar) + 5px) calc(var(--tab-height) + var(--tab-offset) + 12px)}
+#browse{--fade:15px;background:transparent;top:0}
+#browse::before{
+ inset:0 -2%;pointer-events:none;
+ background:linear-gradient(to top,#fff0 0%,#ffffff20 calc(var(--fade)*.2),#ffffff85 calc(var(--fade)*.5),#ffffffec calc(var(--fade)*.81),#fff var(--fade))
+}
+#tools .identity{height:var(--control);flex:none;white-space:nowrap;margin:0 clamp(12px,1.65vw,30px) 0 0}
+#tools #settings{margin:0 -5px 0 0;flex:none}
+#tools #categoryTrigger:not([data-active=true]):not([aria-expanded=true]){background-color:var(--field);border-color:transparent;color:var(--ink);font-weight:425}
+@media(hover:hover) and (pointer:fine){
+ #tools #categoryTrigger:not([data-active=true]):not([aria-expanded=true]):hover{border-color:#b0b1a8;background-color:#f5f5f3}
+}
+#savedHead{padding-top:8px}
+#designerSwitch i{margin-left:auto;display:flex;flex:none;align-items:center;width:42px;height:25px;padding:3px;background:#dadbd7;border-radius:24px;transition:background .2s}
+#designerSwitch i::after{content:"";width:19px;height:19px;background:#fff;box-shadow:0 1px 4px #181f1630;border-radius:100%;transition:transform .24s cubic-bezier(.24,.83,.25,1.1)}
+#designerSwitch[aria-checked=true] i{background:var(--olive)}
+#designerSwitch[aria-checked=true] i::after{transform:translateX(17px)}
+#designerSwitch[aria-checked=true] svg{color:var(--olive)}
+/* Keep the glass over the page while a finish menu is open. */
+.swipeDock{
+ position:fixed;inset:auto 0 0;z-index:6;display:flex;justify-content:center;pointer-events:none;
+ padding:26px 0 var(--tab-offset);background:linear-gradient(to bottom,#fff0,#ffffff35 50%,#ffffffa8)
+}
+#collectionTabs{
+ --edge:6px;--slot:0;--unit:calc((100% - 2 * var(--edge))/5);
+ width:min(642px,calc(100% - 28px));height:var(--tab-height);padding:var(--edge);position:relative;isolation:isolate;
+ pointer-events:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
+ border:1px solid #ffffffd9;border-radius:999px;background:#fafbf9f7;
+ box-shadow:0 9px 32px #151d1221,0 2px 6px #20271910,0 0 0 .6px #151c121a,inset 0 1px 1px #fff,inset 0 -1px 1px #202a150d
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #collectionTabs{
+  background:linear-gradient(155deg,#ffffffdb,#ffffffe0 22%,#fafbf8bb 62%,#ffffffcf);
+  -webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%)
+ }
+}
+#collectionTabs:has([data-view=saved][aria-pressed=true]){--slot:1}
+#collectionTabs:has([data-view=both][aria-pressed=true]){--slot:3}
+#collectionTabs::before{
+ content:"";position:absolute;z-index:-1;inset:var(--edge) auto var(--edge) var(--edge);width:var(--unit);
+ background:#3849211c;border-radius:100px;box-shadow:inset 0 0 0 .5px #29351c09;
+ transform:translateX(calc(100% * var(--slot)));transition:transform .36s cubic-bezier(.24,.82,.25,1.075)
+}
+#collectionTabs button{
+ display:flex;justify-content:center;align-items:center;gap:0;white-space:nowrap;min-width:0;width:100%;height:100%;
+ border-radius:99px;letter-spacing:0;font:485 .92rem/1 Roboto,Arial,sans-serif;color:#30322c;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .18s,background .18s,transform .18s
+}
+#collectionTabs button em{font:inherit;white-space:pre}
+#collectionTabs button[aria-pressed=true]::after{content:none}
+#collectionTabs button[aria-pressed=true]{color:#343f22;font-weight:630}
+#collectionTabs button span{margin-left:6px;min-width:19px;height:19px;padding-inline:4px;font-size:.74rem;line-height:1;background:#3237270e;font-weight:500;font-variant-numeric:tabular-nums}
+#collectionTabs button[aria-pressed=true] span{color:white;background:var(--olive)}
+#collectionTabs #swipeFab{
+ width:calc(100% - 6px);justify-self:center;color:white;background:linear-gradient(155deg,#545d3c,var(--olive) 75%);
+ box-shadow:inset 0 1px 1px #ffffff4d,inset 0 -1px 1px #1c22133b,0 2px 4px #252f1e20;font-weight:555
+}
+#collectionTabs #swipeFab:disabled{opacity:.45;cursor:default;box-shadow:none}
+#collectionTabs button:not(:disabled):active{transform:scale(.94)}
+#collectionTabs button:focus-visible{outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){
+ #collectionTabs button:not(:disabled,[aria-pressed=true]):hover{background:#232b1710}
+ #collectionTabs #swipeFab:not(:disabled):hover{background:#333c22}
+}
+footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
+#toast{bottom:calc(var(--tab-offset) + var(--tab-height) + 12px);pointer-events:none}
+@media(max-width:950px){
+ #tools .identity{font-size:1.06rem;letter-spacing:.1em;margin-right:10px}
+ #tools #categoryTrigger{flex-basis:155px}
+}
+@media(max-width:800px){
+ #tools .identity{font-size:.94rem;letter-spacing:.07em;margin-right:6px}
+}
+@media(max-width:720px){
+ :root{--tab-height:58px;--tab-offset:calc(13px + env(safe-area-inset-bottom,0px))}
+ #browse{--fade:10px}
+ #tools .identity{display:none}
+ #pieceTypes{grid-area:2/1/3/3;min-width:0}
+ #tools #categoryTrigger{width:100%;max-width:none;min-width:0;flex:1 1 100%;height:var(--control);padding:0 17px 0 15px;font-size:.95rem}
+ #tools #settings{grid-area:2/3/3/4;margin:0;justify-self:center;width:var(--control);height:var(--control)}
+ #collectionTabs{--edge:5px}
+}
+@media(max-width:640px){
+ #collectionTabs{width:min(490px,calc(100% - 24px))}
+ #collectionTabs button span,#collectionTabs button em{display:none}
+ #collectionTabs button{font-size:clamp(.8rem,3.4vw,.92rem);letter-spacing:-.008em}
+ #collectionTabs #swipeFab{width:calc(100% - 2px)}
+}
+@media(max-width:365px){
+ #collectionTabs{width:calc(100% - 14px);--edge:4px;--tab-height:56px}
+ #collectionTabs button{font-size:clamp(.72rem,3.55vw,.8rem);letter-spacing:-.015em}
+}
+@media(max-height:480px){
+ :root{--tab-height:54px;--tab-offset:calc(6px + env(safe-area-inset-bottom,0px))}
+ #browse{--fade:7px}
+ #collectionTabs{--edge:4px}
+}
+@media(prefers-reduced-motion:reduce){#collectionTabs::before,#designerSwitch i::after{transition:none}#collectionTabs button:active{transform:none!important}}
+@media(prefers-reduced-transparency:reduce){#collectionTabs{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media print{.swipeDock{display:none}}
 
 .staticPiece{min-width:0}.staticPiece .pic{display:block}.staticPiece .name{margin-top:8px}
 .pic img,.focus img{mix-blend-mode:normal}
@@ -1437,31 +1501,24 @@ SOFTWARE.
 <symbol id="ph-wallet" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></g></symbol>
 <symbol id="ph-user" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></g></symbol>
 </defs></svg>
-<header id="masthead"><div class="wrap top">
-<button class="identity" data-action="home" aria-label="Garden Edit home">
-<svg viewBox="0 0 42 46" class="mark" aria-hidden="true"><g stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"><path d="M3 4h36M5 7h32M7 7v35M35 7v35M3 42h36M10 36h9m-10 3h11m-11 3h12M22 36h10M10 32V22a4 4 0 0 1 8 0v10ZM23 32V22a4 4 0 0 1 8 0v10ZM10 10h8v5h-8zM23 10h8v5h-8zM10 24h8m5 0h8m-4 0v8M14 10v5m13-5v5"/></g></svg>
-<span>Garden Edit</span></button>
-<nav aria-label="Collection views">
-<button data-view="all" aria-pressed="true">Browse</button>
-<button data-view="saved"><svg><use href="#thumbUp"/></svg>Shortlist <span id="ns">0</span></button>
-<button data-view="both"><svg><use href="#overlap"/></svg>Matches <span id="nb">0</span></button>
-<button class="navPlans" data-action="room" aria-label="Rooms &amp; plans" title="Rooms &amp; plans"><svg aria-hidden="true"><use href="#floor"/></svg>Rooms &amp; plans</button>
-</nav>
-<button id="settings" data-action="settings" aria-label="Settings" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#gear"/></svg></button>
-</div></header>
+
 <main class="wrap">
 
-<div id="savedHead" hidden><div><div class="eyebrow">Garden Edit &nbsp; / &nbsp; Selections</div><h1 id="bigtitle"></h1><p id="intro"></p><p id="woodAlert" hidden></p></div><button class="primary" data-action="share"><svg><use href="#share"/></svg>Copy or import picks</button></div>
+
 <div id="catalogStart"></div>
 <div id="browse">
 <div class="tools" id="tools" role="search" aria-label="Collection">
 
+<button class="identity" data-action="home" aria-label="Garden Edit home">
+
+<span>Garden Edit</span></button>
 <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input id="searchBox" type="search" placeholder="Search" aria-label="Search pieces" autocomplete="off"><span id="count" role="status" aria-live="polite"></span></label>
 <div id="pieceTypes"><button type="button" class="control" id="categoryTrigger" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false" title="Category"><span id="categoryValue">All pieces</span><svg aria-hidden="true"><use href="#caretDown"/></svg></button>
 
-<button class="quiet" data-action="start" id="start" aria-pressed="false">Designer picks</button></div>
+</div>
 <button id="filterbtn" title="Filters" class="control" data-action="filters" aria-expanded="false" aria-controls="picker" aria-haspopup="dialog" aria-label="Filters"><svg aria-hidden="true"><use href="#filter"/></svg><span id="nf"></span></button>
 <button type="button" class="sort" id="sortTrigger" title="Sort pieces" aria-label="Sort pieces" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false"><svg aria-hidden="true"><use href="#sort"/></svg></button>
+<button id="settings" data-action="settings" aria-label="Settings" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#gear"/></svg></button>
 </div>
 <div id="filters" hidden><select id="category" aria-label="Category"><option value="">All pieces</option></select><select id="sorting" aria-label="Sort pieces"><option value="edit">Curated order</option><option value="low">Price low to high</option><option value="high">Price high to low</option><option value="brand">By store</option></select>
 
@@ -1481,6 +1538,7 @@ SOFTWARE.
 
 </div>
 </div>
+<div id="savedHead" hidden><div><div class="eyebrow">Garden Edit &nbsp; / &nbsp; Selections</div><h1 id="bigtitle"></h1><p id="intro"></p><p id="woodAlert" hidden></p></div><button class="primary" data-action="share"><svg><use href="#share"/></svg>Copy or import picks</button></div>
 <section id="roomNote" hidden><h2 id="noteTitle"></h2><p id="noteBody"></p><button class="under" id="roomRef" data-action="roomref" hidden></button><div id="bedFit" hidden></div><div id="subcats" class="row"></div></section>
 <div id="filterReadout" hidden></div>
 <noscript>Turn on JavaScript to browse and vote.</noscript><div id="cards">
@@ -1704,9 +1762,13 @@ SOFTWARE.
 </dialog>
 
 <div class="swipeDock">
-<button type="button" id="swipeFab" aria-haspopup="dialog" aria-controls="swipeMode" hidden>
- <svg aria-hidden="true"><use href="#cardsIcon"/></svg>Swipe mode
-</button>
+ <nav id="collectionTabs" aria-label="Collection views">
+  <button type="button" data-view="all" aria-pressed="true">Browse</button>
+  <button type="button" data-view="saved">Shortlist <span id="ns">0</span></button>
+  <button type="button" id="swipeFab" aria-label="Swipe mode" aria-haspopup="dialog" aria-controls="swipeMode">Swipe<em> mode</em></button>
+  <button type="button" data-view="both">Matches <span id="nb">0</span></button>
+  <button type="button" class="navPlans" data-action="room" aria-label="Rooms &amp; plans" aria-haspopup="dialog">Rooms<em> &amp; plans</em></button>
+ </nav>
 </div>
 <dialog id="swipeMode" aria-label="Swipe mode">
  <div class="deckWrap">
@@ -2076,7 +2138,7 @@ document.addEventListener('keydown',e=>{
 
 // The anchor stays in the document flow while the controls stick to the header.
 function firstResult(force=false){
- const extra=el('catalogStart').getBoundingClientRect().top-el('masthead').getBoundingClientRect().bottom;
+ const extra=el('catalogStart').getBoundingClientRect().top;
  if(force||extra<0)window.scrollTo(0,window.scrollY+extra);
 }
 function refine(){render();firstResult()}
@@ -2090,7 +2152,7 @@ let sheet=null,pull=null;
 function orderToolbar(){
  if(!compactTools)return;
  const tools=el('tools'),types=el('pieceTypes');
- if(compactTools.matches)tools.appendChild(types);else tools.insertBefore(types,el('filterbtn'));
+ if(compactTools.matches)tools.insertBefore(types,el('settings'));else tools.insertBefore(types,el('filterbtn'));
  if(sheet)placePicker();
 }
 function syncSelectors(){
@@ -2122,11 +2184,11 @@ function drawChoices(page,move=0){
  el('pickerFoot').hidden=!isFilters;
  pickerBox.dataset.view=page;
  if(isFilters){
-  pickerList.innerHTML=filterFields.map(k=>{
+  pickerList.innerHTML=`<button type="button" class="pickerRow fieldRow" id="designerSwitch" role="switch" aria-checked="${topOnly}">${menuIcon('edit')}<span>Designer picks</span><i aria-hidden="true"></i></button>`+filterFields.map(k=>{
    const select=el(k),value=select.selectedOptions[0]?.textContent||'';
    return `<button type="button" class="pickerRow fieldRow" data-field="${k}" data-active="${!!select.value}">${menuIcon(k)}<span>${chooserLabels[k]}</span><span class="fieldValue">${escapeText(value)}</span>${menuIcon('right')}</button>`;
   }).join('');
-  el('clearChoices').disabled=!filterFields.some(k=>el(k).value);
+  el('clearChoices').disabled=!topOnly&&!filterFields.some(k=>el(k).value);
  }else{
   const select=el(page);
   pickerBox.style.setProperty('--option-height',(78+Math.min(12,select.options.length)*52)+'px');
@@ -2180,6 +2242,7 @@ function openFilters(open){
  else if(sheet)closePicker();
 }
 function resetFilters(){
+ topOnly=false;
  for(const k of filterFields)el(k).value='';
  render();
 }
@@ -2204,6 +2267,12 @@ picker.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(e.target===picker||b?.id==='pickerClose'||b?.id==='done'){closePicker();return}
  if(!b)return;
+ if(b.id==='designerSwitch'){
+  topOnly=!topOnly;sheet.changed=true;
+  b.setAttribute('aria-checked',String(topOnly));
+  el('clearChoices').disabled=!topOnly&&!filterFields.some(k=>el(k).value);
+  render();return
+ }
  if(b.id==='pickerBack'){backInPicker();return}
  if(b.id==='clearChoices'){sheet.changed=true;resetFilters();drawChoices('filters');return}
  if(b.dataset.field){drawChoices(b.dataset.field,1);return}
@@ -2307,17 +2376,17 @@ function render(){
  let subs=[...new Set(items.filter(p=>!p.archived&&member(p,cat)).map(p=>styleFor(p,cat)))];
  el('subcats').innerHTML=subs.length>1?['',...subs].map(s=>`<button data-sub="${s}" aria-pressed="${s===sub}">${cap(s)||'All styles'}</button>`).join(''):'';
  }
- el('start').setAttribute('aria-pressed',topOnly);
+ 
  const filters=filterFields.filter(k=>el(k).value);
- const n=filters.length;
+ const n=filters.length+Number(topOnly);
  el('filterbtn').setAttribute('data-active',String(n>0));
  el('nf').textContent=n||'';
  el('filterbtn').setAttribute('aria-label',n?'Filters, '+n+' active':'Filters');
  syncSelectors();
- el('filterReadout').hidden=!filters.length;
- el('filterReadout').innerHTML=filters.map(k=>el(k).selectedOptions[0].textContent).join(' · ')+(filters.includes('budget')?' · Uses the low end of each range.':'')+'<button class="under" data-action="clear">Clear filters</button>';
+ el('filterReadout').hidden=!(filters.length||topOnly);
+ el('filterReadout').innerHTML=(topOnly?['Designer picks']:[]).concat(filters.map(k=>el(k).selectedOptions[0].textContent)).join(' · ')+(filters.includes('budget')?' · Uses the low end of each range.':'')+'<button class="under" data-action="clear">Clear filters</button>';
  let result=filterRows();
- el('swipeFab').hidden=!result.length;
+ el('swipeFab').disabled=!result.length;
  if(deck)refreshDeck();
  el('count').textContent=result.length+' piece'+(result.length===1?'':'s');
  el('done').textContent='Show '+el('count').textContent;
@@ -2472,7 +2541,7 @@ document.addEventListener('click',async e=>{
  }
  if(d.color!==undefined&&d.piece){setColor(d.piece,d.color);return}
  if(d.user){pickUser(d.user);return}
- if(d.view){switchView(compactTools?.matches&&d.view===mode?'all':d.view);return}
+ if(d.view){if(d.view===mode)window.scrollTo(0,0);else switchView(d.view);return}
  if(d.cat!==undefined){selectCategory(d.cat,roomLinks.has(d.cat));return}
  if(d.sub!==undefined){sub=d.sub;render();return}
  if(d.save){toggle(d.save);return}
@@ -2493,7 +2562,7 @@ document.addEventListener('click',async e=>{
  case 'settings':showProfiles();break;
  case 'profile-close':if(sessionUser)el('profile').close();break;
  case 'clear':resetFilters();firstResult();break;
- case 'start':topOnly=!topOnly;refine();break;
+ 
  case 'filters':openPicker('filters');break;
  
  case 'room':openRoom();break;
@@ -2610,17 +2679,6 @@ if(window.IntersectionObserver&&window.ResizeObserver){
    if(img.parentElement?.hasAttribute('data-fill'))fillImage(img);
   }
  },true);
-}
-if(window.IntersectionObserver&&window.ResizeObserver){
- const mast=el('masthead'), bar=el('browse'), anchor=el('catalogStart');
- let edge;
- new ResizeObserver(()=>{
-  edge?.disconnect();
-  edge=new IntersectionObserver(([e])=>{
-   bar.toggleAttribute('data-stuck',!e.isIntersecting&&e.boundingClientRect.top<mast.offsetHeight);
-  },{rootMargin:'-'+mast.offsetHeight+'px 0px 0px 0px'});
-  edge.observe(anchor);
- }).observe(mast);
 }
 
 const swipeDialog=el('swipeMode'), swCard=el('swipeCard');
