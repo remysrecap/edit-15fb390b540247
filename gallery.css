@@ -323,12 +323,8 @@ button.swatch{display:grid;place-items:center;width:34px;min-height:36px;positio
 .finishPicker .swatch i{width:28px;height:28px}
 .finishLabel{font-size:.9rem;color:var(--muted)}
 .finishLabel b{color:var(--ink);font-weight:600;margin-right:6px}
-.ideaActions,.colorIdea>div{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
-.colorIdea summary{cursor:pointer;font-size:.83rem;font-weight:500;color:var(--olive);line-height:1.65}
-.colorIdea[open]{width:100%}.colorIdea input{cursor:pointer;width:55px;height:40px;padding:2px;border:1px solid var(--line);border-radius:8px}
-.colorIdea>div{justify-content:start;margin-top:6px}
-.text .finishHint,.colorIdea p,.ideaActions .clearColor{font-size:.8rem;color:var(--muted);line-height:1.4}
-.text .colorIdea p{margin:8px 0 0;font-size:.82rem}
+.finishPicker .clearColor{display:block;min-height:36px}
+.text .finishHint,.finishPicker .clearColor{font-size:.8rem;color:var(--muted);line-height:1.4}
 
 
 .sleepSpec{font-size:.86rem;display:grid;grid-template-columns:1fr auto;gap:6px;margin:12px 0;background:#edede5;border-radius:10px;padding:13px}
@@ -1027,7 +1023,7 @@ footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
 }
 #browse::before{
  content:"";position:absolute;inset:0 -2.2% auto;height:calc(var(--fade-start) + var(--fade-length));
- z-index:-1;pointer-events:none;background:#ffffffe8;
+ z-index:-1;pointer-events:none;opacity:var(--toolbar-alpha,1);background:#ffffffe8;
  -webkit-mask-image:var(--toolbar-mask);mask-image:var(--toolbar-mask)
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -1122,7 +1118,7 @@ footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
  #categoryTrigger svg{width:14px;height:14px}
 }
 @media(prefers-reduced-transparency:reduce){
- #browse::before{height:100%;background:white;mask-image:none;-webkit-mask-image:none;animation:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ #browse::before{height:100%;background:white;opacity:1;mask-image:none;-webkit-mask-image:none;animation:none;backdrop-filter:none;-webkit-backdrop-filter:none}
  :root{--coat:#fff;--green-coat:var(--olive)}
 }
 /* Reserve the correct height before each photograph loads. */
@@ -1161,6 +1157,38 @@ footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
  #tools #pieceTypes{max-width:50%}
  #tools .searchGroup #pieceTypes #categoryTrigger{padding-inline:7px;gap:4px;font-size:.8rem}
  #tools .searchGroup #searchBox::placeholder{font-size:.82rem}
+}
+
+/* The panel scrolls independently of the animated dialog. Its fixed close and
+   voting controls always share the dialog's origin, even after scrolling. */
+@media(max-width:720px){
+ #modal:is(:has(.details),:has(.largephoto)){
+  overflow:hidden;transform:translate3d(0,0,0);scroll-padding:0
+ }
+ #modal:is(:has(.details),:has(.largephoto)) #panel{
+  height:100%;overflow:auto;overscroll-behavior:contain;
+  scroll-padding:54px 0 calc(100px + env(safe-area-inset-bottom,0px))
+ }
+ #modal[open]:has(.largephoto){max-width:none}
+ #modal[data-exiting]{pointer-events:none}
+}
+@media(max-width:720px) and (prefers-reduced-motion:no-preference){
+ #modal[open]:is(:has(.details),:has(.largephoto)){
+  transition:transform .34s cubic-bezier(.2,.84,.22,1)
+ }
+ #modal[open]:is(:has(.details),:has(.largephoto))::backdrop{
+  background:rgb(21 25 16 / .26);transition:background-color .25s ease
+ }
+ #modal[open]:is(:has(.details),:has(.largephoto)):is([data-exiting],[data-entering]){
+  transform:translate3d(0,100%,0);transition-duration:.245s;transition-timing-function:cubic-bezier(.4,0,.75,.35)
+ }
+ #modal[open]:is(:has(.details),:has(.largephoto)):is([data-exiting],[data-entering])::backdrop{
+  background:transparent;transition-duration:.22s
+ }
+ @starting-style{
+  #modal[open]:is(:has(.details),:has(.largephoto)){transform:translate3d(0,100%,0)}
+  #modal[open]:is(:has(.details),:has(.largephoto))::backdrop{background:transparent}
+ }
 }
 
 .staticPiece{min-width:0}.staticPiece .pic{display:block}.staticPiece .name{margin-top:8px}
