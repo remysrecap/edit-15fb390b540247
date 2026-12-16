@@ -567,6 +567,33 @@ body:has(#filters:not([hidden]),dialog[open],#searchBox:focus,#bedFit input:focu
 }
 @media(prefers-reduced-motion:reduce){#swipeCard,#deckBehind,.decisionRow button{transition:none!important}}
 @media print{#swipeFab,#swipeMode{display:none!important}}
+/* Deliberate taps get a short, directional response. */
+#modal .actions :is(.save,.dislike),.pieceControls :is(.save,.dislike){position:relative}
+.votePulse{position:absolute;width:30px;height:30px;inset:0;margin:auto;border:1.4px solid currentColor;border-radius:100%;pointer-events:none}
+#modal .actions .votePulse{left:7px;right:auto}
+:is(.pieceControls,.actions) :is(.save,.dislike) svg{transform-origin:50% 60%;transition:transform .1s ease-out}
+:is(.pieceControls,.actions) :is(.save,.dislike):active svg{transform:scale(.87)}
+#deckBehind{transition:transform .2s cubic-bezier(.24,.76,.26,1)}
+#deckBehind .deckDescription{padding-bottom:max(15px,2.7dvh)}
+#swipeCard{transition:none}
+#swipeCard[data-drag] .directionMark{transform:scale(calc(.68 + var(--mark,0) * .32))}
+#swipeInfo svg{width:27px;height:27px}
+#swipeYes svg,#swipeNo svg{width:clamp(31px,4.8dvh,40px);height:clamp(31px,4.8dvh,40px)}
+#swipeInfo,#swipeNo,#swipeYes{position:relative}
+#swipeYes,#swipeNo{transform:scale(var(--previewScale,1));transition:transform .14s ease-out}
+#swipeMode:has([data-drag]) :is(#swipeNo,#swipeYes){transition:none}
+#swipeFoot:has([data-match]) #swipeHint{font-weight:550;color:#405934}
+.deckPhoto{container-type:size}
+@container(min-aspect-ratio:1/3) and (max-aspect-ratio:6/5){
+ .deckPhoto img[data-photo=D25]{transform:scale(1.33)}
+}
+@media(max-height:520px){
+ #deckBehind .deckDescription{padding:8px 14px}
+ #deckBehind{transform:translateY(6px) scale(.953)}
+}
+@media(prefers-reduced-motion:reduce){
+ #swipeMode .decisionRow button,#swipeFab:active,:is(.pieceControls,.actions) :is(.save,.dislike):active svg{transform:none!important}
+}
 
 .staticPiece{min-width:0}.staticPiece .pic{display:block}.staticPiece .name{margin-top:8px}
 .pic img,.focus img{mix-blend-mode:normal}
@@ -637,7 +664,7 @@ body:has(#filters:not([hidden]),dialog[open],#searchBox:focus,#bedFit input:focu
 .pic img[data-photo="S03"]{--photo-scale:1.308}
 </style><noscript><style>nav,#settings,#browse,#bottom,#heroNote,.room span,footer{display:none!important}#cards{margin:24px 0}</style></noscript>
 <noscript><style>#settings{display:none}</style></noscript>
-<link rel="preload" href="article-58350b50.js" as="script"><link rel="preload" href="article-73dbe198.js" as="script"><link rel="preload" href="article-7a2627a3.js" as="script"><link rel="preload" href="article-da26c1ee.js" as="script"><link rel="preload" href="article-f5d91ccb.js" as="script"><link rel="preload" href="beds-885d80e2.js" as="script"><link rel="preload" href="pieces-046f8636.js" as="script"><link rel="preload" href="pieces-36fbae5b.js" as="script"><link rel="preload" href="pieces-3a4293e3.js" as="script"><link rel="preload" href="pieces-63407845.js" as="script"><link rel="preload" href="pieces-6e40d982.js" as="script"><link rel="preload" href="pieces-7c7e7c70.js" as="script"><link rel="preload" href="pieces-7d482395.js" as="script"><link rel="preload" href="pieces-8dc5b0b7.js" as="script"><link rel="preload" href="pieces-a157df92.js" as="script"><link rel="preload" href="pieces-c5bcd910.js" as="script"><link rel="preload" href="pieces-d8fb65fc.js" as="script"><link rel="preload" href="pieces-e3925f8d.js" as="script"><link rel="preload" href="pieces-e645e233.js" as="script"><link rel="preload" href="pieces-f7f01e42.js" as="script"><link rel="preload" href="pieces-f847a54f.js" as="script"><link rel="preload" href="rooms-43000371.js" as="script"><link rel="preload" href="rooms-d2ebd66e.js" as="script"></head>
+<link rel="preload" href="article-58350b50.js" as="script"><link rel="preload" href="article-73dbe198.js" as="script"><link rel="preload" href="article-7a2627a3.js" as="script"><link rel="preload" href="article-da26c1ee.js" as="script"><link rel="preload" href="article-f5d91ccb.js" as="script"><link rel="preload" href="beds-7e450ff6.js" as="script"><link rel="preload" href="pieces-046f8636.js" as="script"><link rel="preload" href="pieces-36fbae5b.js" as="script"><link rel="preload" href="pieces-3a4293e3.js" as="script"><link rel="preload" href="pieces-63407845.js" as="script"><link rel="preload" href="pieces-6e40d982.js" as="script"><link rel="preload" href="pieces-7c7e7c70.js" as="script"><link rel="preload" href="pieces-7d482395.js" as="script"><link rel="preload" href="pieces-8dc5b0b7.js" as="script"><link rel="preload" href="pieces-a157df92.js" as="script"><link rel="preload" href="pieces-c5bcd910.js" as="script"><link rel="preload" href="pieces-d8fb65fc.js" as="script"><link rel="preload" href="pieces-e3925f8d.js" as="script"><link rel="preload" href="pieces-e645e233.js" as="script"><link rel="preload" href="pieces-f7f01e42.js" as="script"><link rel="preload" href="pieces-f847a54f.js" as="script"><link rel="preload" href="rooms-43000371.js" as="script"><link rel="preload" href="rooms-d2ebd66e.js" as="script"></head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="thumbUp" viewBox="0 0 24 24"><path transform="rotate(180 12 12)" d="M17 4h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3M17 4l-2-1H6.5a2.5 2.5 0 0 0-2.4 1.9l-2 7A2.5 2.5 0 0 0 4.5 15H10l-1 4a2.3 2.3 0 0 0 2.3 2.8H12l5-7Z"/></symbol>
@@ -957,7 +984,7 @@ body:has(#filters:not([hidden]),dialog[open],#searchBox:focus,#bedFit input:focu
 <script src="article-7a2627a3.js"></script>
 <script src="article-da26c1ee.js"></script>
 <script src="article-f5d91ccb.js"></script>
-<script src="beds-885d80e2.js"></script>
+<script src="beds-7e450ff6.js"></script>
 <script src="pieces-046f8636.js"></script>
 <script src="pieces-36fbae5b.js"></script>
 <script src="pieces-3a4293e3.js"></script>
@@ -1387,6 +1414,7 @@ function toggle(id,down=false){
  if(detail===id&&el('modal').open){paintProduct(byId.get(id));el('panel').querySelector(down?'[data-dislike]':'[data-save]').focus({preventScroll:true})}
  else if(down)info(remove?'Dislike removed for '+active:id+' disliked by '+active);
  else info(remove?'Removed from '+active+'’s picks':who(id).length===2?'A match! You both saved '+id:`${id} saved for ${active}`);
+ reactToThumb(id,down,remove);
 }
 function show(content){el('panel').innerHTML=content;if(!el('modal').open){el('modal').showModal();el('modal').scrollTop=0}}
 function paintProduct(p){
@@ -1575,6 +1603,44 @@ el('category').addEventListener('change',e=>selectCategory(e.target.value));
 el('searchBox').addEventListener('input',refine);
 for(const id of [...filterFields,'sorting'])el(id).addEventListener('change',refine);
 // Freeze the order for the session. Votes, notes and finishes keep using the shared board.
+// Play feedback only for an explicit tap. Sync refreshes and re-renders stay still.
+const reduced=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+function motion(node,frames,ms,easing='cubic-bezier(.22,.72,.25,1)'){
+ if(!node?.animate||reduced())return null;
+ node.getAnimations?.().filter(a=>a.id==='piece-motion').forEach(a=>a.cancel());
+ return node.animate(frames,{id:'piece-motion',duration:ms,easing});
+}
+function reactToThumb(id,down,remove){
+ const inside=detail===id&&el('modal').open;
+ const area=inside?el('panel'):el('item-'+id);
+ const button=area?.querySelector(down?'[data-dislike]':'[data-save]');
+ if(!button||reduced())return;
+ const icon=button.querySelector?.('svg');
+ if(!icon?.animate)return;
+ const tilt=down?15:-15,dy=down?2:-2;
+ motion(icon,remove?[
+  {transform:'scale(1)'},{transform:'scale(.79)',offset:.36},{transform:'scale(1)'}
+ ]:[
+  {transform:'scale(.89)'},{transform:'translateY('+dy+'px) rotate('+tilt+'deg) scale(1.32)',offset:.31},
+  {transform:'rotate('+(-tilt*.34)+'deg) scale(.95)',offset:.65},{transform:'rotate(0) scale(1)'}
+ ],remove?170:330,'cubic-bezier(.28,.72,.4,1)');
+ if(remove)return;
+ const ring=document.createElement('span');
+ ring.className='votePulse';
+ ring.setAttribute('aria-hidden','true');button.appendChild(ring);
+ const ripple=motion(ring,[{transform:'scale(.46)',opacity:.52},{transform:'scale(1.25)',opacity:0}],335);
+ if(ripple)ripple.finished.then(()=>ring.remove(),()=>ring.remove());else ring.remove();
+ if(!down&&who(id).length===2){
+  const badge=area.querySelector('.tag.b');
+  motion(badge,[{opacity:0,transform:'scale(.72)'},{opacity:1,transform:'scale(1.07)',offset:.63},{opacity:1,transform:'scale(1)'}],310);
+ }
+}
+function decisionFeedback(value){
+ const control=el(value>0?'swipeYes':'swipeNo');
+ motion(control,[{transform:'scale(.91)'},{transform:'scale(1.085)',offset:.45},{transform:'scale(1)'}],270);
+ motion(control.querySelector('svg'),[{transform:'scale(.9)'},{transform:'rotate('+(value*10)+'deg) scale(1.1)',offset:.4},{transform:'rotate(0) scale(1)'}],260);
+}
+
 const swipeDialog=el('swipeMode'), swCard=el('swipeCard');
 let deck=null, gesture=null;
 const ownVote=id=>picks[active].has(id)?1:dislikes[active].has(id)?-1:0;
@@ -1587,11 +1653,13 @@ function startSwipe(review=false){
  deck={pool,ids,user:active,index:0,review,history:[],busy:false,lastPaint:''};
  if(!swipeDialog.open)swipeDialog.showModal();
  drawSwipe();
+ motion(el('swipeStage'),[{opacity:0,transform:'translateY(13px) scale(.978)'},{opacity:1,transform:'none'}],245);
  el('doneSwiping').focus({preventScroll:true});
 }
 function endSwipe(){
  if(!deck)return;
  deck=null;gesture=null;
+ swCard.getAnimations?.().forEach(a=>a.cancel());
  if(swipeDialog.open)swipeDialog.close();
  swCard.innerHTML='';el('deckBehind').innerHTML='';
  render();
@@ -1601,6 +1669,7 @@ function restoreSwipeCard(){
  swCard.removeAttribute('data-drag');
  swCard.removeAttribute('data-vote');
  el('deckBehind').removeAttribute('style');
+ el('swipeYes').removeAttribute('style');el('swipeNo').removeAttribute('style');
 }
 function paintFace(id){
  const p=present(byId.get(id)),prior=ownVote(id);
@@ -1633,6 +1702,10 @@ function drawSwipe(message=''){
   el('deckBehind').innerHTML=next?paintFace(next):'';
   deck.lastPaint=key;
  }
+ if(message.includes('match!')){
+  el('swipeHint').setAttribute('data-match','true');
+  motion(el('swipeHint'),[{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],225);
+ }else el('swipeHint').removeAttribute('data-match');
  el('swipeHint').textContent=message||'Swipe left to dislike or right to like';
  el('announcePiece').textContent=(deck.index+1)+' of '+n+'. '+p.name+', '+p.brand+', '+price(p)+'. '+p.finish;
 }
@@ -1666,15 +1739,20 @@ function castSwipe(value){
  saveVote(id,value);
  state.index++;
  const msg=value>0&&who(id).length===2?'It’s a match! You both liked this piece.':'';
- if(!swCard.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+ if(!swCard.animate||reduced()){
   finishFlight(state,msg);return
  }
- const w=swCard.getBoundingClientRect().width;
+ decisionFeedback(value);
+ const w=swCard.offsetWidth||swCard.getBoundingClientRect().width;
  const from=swCard.style.transform||'translate3d(0,0,0) rotate(0deg)';
+ const dragged=!!swCard.style.transform;
  swCard.setAttribute('data-vote',value>0?'yes':'no');
  swCard.style.setProperty('--mark','1');
- const flight=swCard.animate([{transform:from,opacity:1},{transform:'translate3d('+value*w*1.35+'px,-24px,0) rotate('+value*14+'deg)',opacity:0}],{duration:220,easing:'cubic-bezier(.4,0,.75,.45)'});
+ swCard.style.transform='none';
+ const to='translate3d('+value*w*1.32+'px,-30px,0) rotate('+value*15+'deg)';
+ const flight=motion(swCard,[{transform:from,opacity:1},{transform:to,opacity:0}],dragged?195:250,dragged?'cubic-bezier(.18,.5,.43,.95)':'cubic-bezier(.27,.08,.34,1)');
  el('deckBehind').style.transform='none';
+ if(!flight){finishFlight(state,msg);return}
  flight.finished.then(()=>finishFlight(state,msg),()=>finishFlight(state,msg));
 }
 function undoSwipe(){
@@ -1686,6 +1764,8 @@ function undoSwipe(){
  saveVote(prior.id,prior.before);
  deck.index=prior.index;
  drawSwipe('Last swipe undone');
+ motion(swCard,[{transform:'translateX('+(prior.after*69)+'%) rotate('+(prior.after*9)+'deg)',opacity:.12},{transform:'translateX(0) rotate(0)',opacity:1}],285,'cubic-bezier(.18,.86,.31,1.09)');
+ motion(el('undoSwipe').querySelector('svg'),[{transform:'rotate(0)'},{transform:'rotate(-35deg)',offset:.42},{transform:'rotate(0)'}],245);
  if(!deck.history.length)el('swipeInfo').focus({preventScroll:true});
 }
 function showSwipeDetails(){
@@ -1702,13 +1782,16 @@ function releaseDrag(event,cancel=false){
  gesture=null;
  const dir=cancel?0:swipeDistance(event.clientX-g.x,event.clientY-g.y,g.w,event.timeStamp-g.start);
  if(dir){castSwipe(dir);return}
+ const from=swCard.style?.transform;
  restoreSwipeCard();
  if(deck&&!deck.busy)refreshDeck();
+ if(from)motion(swCard,[{transform:from},{transform:'translate3d(0,0,0) rotate(0deg)'}],280,'cubic-bezier(.18,.88,.28,1.14)');
 }
 swCard.addEventListener('pointerdown',e=>{
  if(gesture){releaseDrag(null,true);return}
  if(e.isPrimary===false||e.button!==0||!deck||deck.busy||el('modal').open||!swipeCurrent())return;
- gesture={x:e.clientX,y:e.clientY,start:e.timeStamp,id:e.pointerId,w:swCard.getBoundingClientRect().width};
+ swCard.getAnimations?.().forEach(a=>a.cancel());
+ gesture={x:e.clientX,y:e.clientY,start:e.timeStamp,id:e.pointerId,w:swCard.offsetWidth||swCard.getBoundingClientRect().width,quiet:reduced()};
  swCard.setPointerCapture?.(e.pointerId);
 });
 swCard.addEventListener('pointermove',e=>{
@@ -1720,7 +1803,12 @@ swCard.addEventListener('pointermove',e=>{
  const f=Math.min(1,Math.abs(x)/(.24*g.w));
  swCard.setAttribute('data-drag','true');swCard.setAttribute('data-vote',x>0?'yes':'no');
  swCard.style.setProperty('--mark',String(f));
- swCard.style.transform='translate3d('+x+'px,'+Math.max(-36,Math.min(36,y*.23))+'px,0) rotate('+Math.max(-14,Math.min(14,x/g.w*15))+'deg)';
+ const limit=.28*g.w;
+ const dx=Math.sign(x)*(Math.min(limit,Math.abs(x))+.74*Math.max(0,Math.abs(x)-limit));
+ swCard.style.transform='translate3d('+dx+'px,'+(g.quiet?0:Math.max(-36,Math.min(36,y*.23)))+'px,0) rotate('+(g.quiet?0:Math.max(-14,Math.min(14,dx/g.w*16)))+'deg)';
+ if(g.quiet)return;
+ el('swipeYes').style.setProperty('--previewScale',String(1+(x>0 ? .11 : -.045)*f));
+ el('swipeNo').style.setProperty('--previewScale',String(1+(x<0 ? .11 : -.045)*f));
  el('deckBehind').style.transform='translateY('+(10-10*f)+'px) scale('+(0.953+f*.047)+')';
 });
 swCard.addEventListener('pointerup',e=>releaseDrag(e));
