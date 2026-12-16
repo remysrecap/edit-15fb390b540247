@@ -385,6 +385,189 @@ button.swatch{display:grid;place-items:center;width:34px;min-height:36px;positio
 .photoWarning{position:absolute;top:8px;left:10px;max-width:72%;padding:5px 8px;background:#fffdf5e8;font-size:.7rem;border-radius:6px}
 @media(max-width:460px){.card button.swatch{width:32px}.card .swatches{flex-wrap:nowrap}.card .swatch i{width:18px;height:18px}}
 
+/* Photo grid */
+#cards{row-gap:16px}
+#cards .photoFrame{container-type:inline-size}
+#cards .pic{isolation:isolate}
+#cards .picked{top:9px;left:9px;bottom:auto;right:9px;min-height:0;pointer-events:none}
+#cards .picked:empty{display:none}
+.pieceControls{height:48px;display:flex;align-items:center;gap:2px;color:#505448;margin:0 -7px}
+.pieceControls :is(button,a){isolation:isolate;position:relative;inset:auto;width:42px;height:44px;min-width:0;display:grid;place-items:center;box-shadow:none;background:none;padding:0;border:none;line-height:1;border-radius:0;color:inherit}
+.pieceControls :is(button,a) svg{height:20px;width:20px;stroke-width:1.65}
+.pieceControls .storeLink svg{width:21px;height:21px}
+.pieceControls .dislike{margin-left:auto}
+.pieceControls [aria-pressed=true].save,.pieceControls .addNote:not([data-count="0"]){color:#405934}
+.pieceControls [aria-pressed=true].dislike{color:#a34739}
+.pieceControls [aria-pressed=true] svg{fill:currentColor}
+.pieceControls .addNote:not([data-count="0"])::after{content:attr(data-count);position:absolute;top:5px;right:3px;background:var(--olive);color:#fffefa;font-size:.64rem;font-weight:600;min-width:15px;height:15px;display:grid;place-items:center;border-radius:100%;box-shadow:0 0 0 1.5px var(--paper)}
+.pieceControls .paletteButton{display:flex;align-items:center;justify-content:center;gap:0}
+.paletteButton i{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 .8px #21180026,0 0 0 1.5px var(--paper);background:var(--finish);flex:none}
+.paletteButton i+i{margin-left:-7px;z-index:-1}
+.paletteButton i:nth-child(3){z-index:-2}
+.paletteButton[aria-expanded=true] i:first-child{outline:1.5px solid var(--olive);outline-offset:1px}
+.paletteTray{position:absolute;bottom:50px;left:50%;transform:translateX(-50%);background:#fffefa;box-shadow:0 4px 16px #29271920;border-radius:100px;padding:2px 6px;max-width:calc(100% - 10px);width:max-content}
+#cards .paletteTray .swatches{display:flex;flex-wrap:nowrap;margin:0;gap:0}
+#cards .paletteTray :is(.swatch,.moreColors){flex:0 1 42px;min-width:0;min-height:40px}
+#cards .paletteTray .under{min-height:40px;font-size:.79rem;padding:0 7px}
+@media(hover:hover){
+ .pieceControls :is(button,a):hover{color:#131711}
+ .pieceControls .save:hover{color:#527044}
+ .pieceControls .dislike:hover{color:var(--red)}
+}
+@container(max-width:212px){
+ .pieceControls{gap:0;justify-content:space-between;margin:0 -3px;height:46px}
+ .pieceControls .dislike{margin-left:0}
+ .pieceControls .paletteButton+.storeLink{display:none}
+}
+@container(max-width:150px){
+ .paletteButton i{height:14px;width:14px}
+ #cards .paletteTray .swatch i{width:16px;height:16px}
+}
+#modal,#profile{overflow:auto;overscroll-behavior:contain;scroll-padding:48px 0 18px}
+#modal .x,#profile .x{width:44px;height:44px}
+#modal .focus button.bedSwitch{position:absolute;bottom:12px;left:12px;width:auto;height:42px;background:#fffefaf5;box-shadow:0 1px 7px #0001;border-radius:25px;font-size:.86rem;font-weight:550;padding:0 16px;cursor:pointer}
+#modal .focus button.bedSwitch:hover{color:var(--olive)}
+.finishPicker button.swatch{width:44px;height:44px}
+#bottom{flex-wrap:wrap}
+#toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media(max-width:720px){
+ #cards{row-gap:9px}
+ :root{--control:44px;--toolbar:116px}
+ .tools{grid-template-columns:minmax(0,1fr) 26px var(--control) var(--control)}
+ .tools #category{font-size:16px;padding-left:11px}
+ .tools #start{height:40px}
+ #settings{width:42px;height:44px}
+ #settings[data-sync]::after{top:8px}
+ #modal .x{margin:10px 10px -54px 0;top:10px}
+ #bedFit{scroll-margin-top:4px}
+ .top nav{gap:6px}
+ #subcats button{min-height:41px}
+ #modal .text{padding-inline:19px}
+ #modal .details .text{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+ .details .actions .control{flex:1}
+ #modal .details .actions a{flex-basis:100%;white-space:normal;text-align:center}
+ #modal .feedbackBox{scroll-margin-block:40px}
+}
+@media(max-width:385px){
+ .top nav{gap:4px}
+ .top nav span{min-width:16px;padding-inline:3px;font-size:.68rem}
+ .top .identity{min-width:24px}
+ .tools{grid-template-columns:minmax(0,1fr) 20px var(--control) var(--control);gap:6px}
+ .tools .search{padding-inline:9px;gap:4px}
+ .search #count{font-size:11px}
+}
+@media(max-width:354px){
+ .tools #category{padding-left:8px}
+ .tools .search{padding-inline:7px}
+ .tools .search input::placeholder{font-size:14px}
+ .tools .search:focus-within #count{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-height:540px){
+ #modal .focus{min-height:142px;height:39dvh}
+}
+@media(max-height:480px) and (orientation:landscape){
+ :root{--mast:50px;--toolbar:60px;--control:40px}
+ .tools{display:flex;gap:6px}
+ .tools .search{padding-inline:9px;gap:5px}
+ .tools #category{min-width:100px;width:125px;flex:0 1 134px;padding:6px 25px 6px 10px}
+ .tools #start{padding:0 12px}
+ .tools .search svg{display:none}
+ .tools .search:focus-within #count{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+
+#swipeFab{
+ position:fixed;z-index:3;bottom:calc(20px + env(safe-area-inset-bottom,0px));
+ right:max(4vw,(100vw - 1640px)/2);height:50px;padding:0 21px 0 18px;
+ color:white;background:var(--olive);gap:9px;border:1px solid #ffffff30;border-radius:99px;
+ font-size:.94rem;font-weight:550;box-shadow:0 2px 7px #26301d22,0 8px 26px #26301d30;
+}
+#swipeFab svg{width:21px;height:21px;stroke-width:1.65}
+#swipeFab:active{transform:scale(.96)}
+@media(hover:hover){#swipeFab:hover{background:#303c24}}
+@media(max-width:720px){
+ #swipeFab{bottom:calc(14px + env(safe-area-inset-bottom,0px));right:16px;height:48px;padding:0 17px 0 15px;font-size:.9rem}
+}
+body:has(#filters:not([hidden]),dialog[open],#searchBox:focus,#bedFit input:focus) #swipeFab{visibility:hidden}
+#swipeMode{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:none;inset:0;border-radius:0;margin:0;overflow:hidden;background:#f4f3ed;overscroll-behavior:none}
+#swipeMode::backdrop{background:#f4f3ed}
+#swipeMode[open]{display:grid;place-items:center}
+.deckWrap{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);width:min(100%,540px);height:100%;max-height:min(100dvh,940px);padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px)}
+.deckHead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:clamp(57px,9dvh,82px);gap:10px;font-size:.94rem;line-height:1.2}
+.deckHead button{min-width:44px;min-height:44px;font-weight:550;gap:5px;color:var(--olive)}
+#undoSwipe{justify-self:start}
+#doneSwiping{justify-self:end}
+#undoSwipe:disabled{opacity:.4;cursor:auto}
+#swipeProgress{font-size:.87rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+#swipeStage{position:relative;isolation:isolate;min-height:0;margin-bottom:10px}
+#swipeCard,#deckBehind{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);overflow:hidden;border-radius:23px;background:#fffefa;box-shadow:0 1px 2px #37260c0d,0 6px 22px #483d2814;outline:1px solid #30210d0b}
+#deckBehind{transform:translateY(10px) scale(.953);transform-origin:bottom center;transition:transform .18s;pointer-events:none}
+#swipeCard{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;transform-origin:50% 85%;transition:transform .24s cubic-bezier(.19,.85,.32,1.14)}
+#swipeCard[data-drag]{cursor:grabbing;transition:none;will-change:transform}
+#swipeStage:has([data-drag]) #deckBehind{transition:none}
+#swipeCard *{pointer-events:none}
+.deckPhoto{display:grid;position:relative;overflow:hidden;background:#eeede7}
+.deckPhoto img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;-webkit-user-drag:none}
+.deckPhoto :is(.studio,.cutout){mix-blend-mode:multiply}
+.deckPhoto .scene{object-fit:cover}
+.oldVote{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:6px;border-radius:22px;padding:7px 11px;font-size:.82rem;background:#fffefaec;font-weight:550}
+.oldVote svg{width:15px;height:15px}
+.deckDescription{padding:clamp(15px,3dvh,24px) clamp(17px,5vw,26px);line-height:1.3}
+.deckMeta{display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+.deckMeta .price{font-weight:550;font-size:1rem}
+.deckDescription h2{font-size:clamp(1.7rem,6.9vw,2.25rem);margin:7px 0 6px;overflow-wrap:anywhere}
+.deckDescription p{color:var(--muted);font-size:.94rem}
+.deckDescription :is(p,h2){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.directionMark{display:none;position:absolute;top:24px;width:72px;height:72px;align-items:center;justify-content:center;color:white;opacity:var(--mark,0);background:#456141;border-radius:50%;box-shadow:0 5px 15px #23262220}
+.directionMark svg{width:40px;height:40px;stroke-width:2.4}
+[data-vote=yes] .directionMark{display:flex;left:22px}
+[data-vote=no] .directionMark{display:flex;right:22px;background:#a54635}
+[data-vote=yes] .directionMark svg:first-child,[data-vote=no] .directionMark svg:last-child{display:none}
+#swipeFoot{padding:clamp(17px,3.3dvh,32px) 0 clamp(14px,2.8dvh,28px)}
+.decisionRow{display:flex;align-items:center;justify-content:center;gap:clamp(22px,8vw,44px)}
+.decisionRow button{display:grid;place-items:center;flex:none;width:clamp(60px,9dvh,76px);aspect-ratio:1;border-radius:100%;background:#fffefa;box-shadow:0 3px 12px #3c352010,inset 0 0 0 1px #4139190e;transition:transform .14s}
+.decisionRow button:active{transform:scale(.9)}
+.decisionRow svg{height:52%;width:52%;stroke-width:2.25}
+#swipeNo{color:#aa4938}
+#swipeYes{background:var(--olive);color:white}
+#swipeInfo{width:clamp(48px,6.8dvh,57px);color:var(--ink)}
+#swipeInfo svg{stroke-width:1.65}
+#swipeHint{font-size:.83rem;color:#66695e;line-height:1.25;margin:clamp(11px,2.1dvh,19px) 0 0;text-align:center}
+#deckEnd{grid-row:2/-1;align-self:center;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+#deckEnd>svg{background:#e1e7d8;border-radius:50%;width:71px;height:71px;padding:13px;color:var(--olive)}
+#deckEnd p{max-width:275px;color:var(--muted);text-wrap:balance}
+#deckEnd .primary{margin-top:12px}
+#deckEnd .under{min-height:44px}
+#announcePiece{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:420px){.deckWrap{padding-inline:14px}.deckHead{margin-inline:4px}}
+@media(max-height:650px){
+ .deckDescription{padding:12px 16px}
+ .deckDescription h2{font-size:1.52rem;margin-block:5px}
+ .deckDescription p{font-size:.86rem}
+ #swipeFoot{padding:15px 0 10px}
+ #swipeHint{margin-top:9px;font-size:.77rem}
+ .deckHead{height:52px}
+ .deckMeta .maker{font-size:.69rem}
+ .deckMeta .price{font-size:.89rem}
+ #deckEnd{gap:8px}
+ #deckEnd>svg{width:44px;height:44px;padding:7px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .deckWrap{grid-template-columns:minmax(0,1fr) minmax(226px,34%);grid-template-rows:46px minmax(0,1fr);width:min(100%,900px);gap:0 16px;padding-bottom:18px}
+ .deckHead{height:46px;grid-column:1/-1}
+ #swipeFoot{align-self:center}
+ .decisionRow{gap:13px}
+ .deckDescription{padding:8px 14px}
+ .deckDescription h2{font-size:1.25rem;margin:3px 0;-webkit-line-clamp:1}
+ .deckDescription p{-webkit-line-clamp:1}
+ #deckEnd{grid-column:1/-1;gap:5px}
+ #deckEnd>svg{display:none}
+ #deckEnd .primary{margin-top:0}
+ #deckEnd h2{font-size:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){#swipeCard,#deckBehind,.decisionRow button{transition:none!important}}
+@media print{#swipeFab,#swipeMode{display:none!important}}
+
 .staticPiece{min-width:0}.staticPiece .pic{display:block}.staticPiece .name{margin-top:8px}
 .pic img,.focus img{mix-blend-mode:normal}
 .pic img.studio,.pic img.cutout{object-fit:contain;mix-blend-mode:multiply}
@@ -722,6 +905,39 @@ button.swatch{display:grid;place-items:center;width:34px;min-height:36px;positio
 <div id="bottom"><button class="under" data-action="up">Back to top</button><button class="control" data-action="share"><svg><use href="#share"/></svg>Copy or import picks</button></div>
 <footer><div><b>About the collection</b><p id="credit"></p></div><div><b>Picking together</b><p id="storage">Both profiles sync votes, colors and feedback across devices. Anyone with this link can read and change votes and feedback. Keep personal details out of your notes.</p></div></footer>
 </main>
+<button type="button" id="swipeFab" aria-haspopup="dialog" aria-controls="swipeMode" hidden>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 5-3.2.8a2 2 0 0 0-1.5 2.4l2.7 12a2 2 0 0 0 2.4 1.5l4.6-1"/><rect x="9" y="3" width="12" height="16" rx="2.5" transform="rotate(12 15 11)"/></svg>Swipe mode
+</button>
+<dialog id="swipeMode" aria-label="Swipe mode">
+ <div class="deckWrap">
+  <div class="deckHead">
+   <button id="undoSwipe" type="button" disabled title="Undo last swipe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 6 6 6M3 10h11a6 6 0 0 1 0 12" transform="translate(0 -1)"/></svg>Undo</button>
+   <span id="swipeProgress"></span>
+   <button id="doneSwiping" type="button" autofocus>Done</button>
+  </div>
+  <div id="swipeStage">
+   <div id="deckBehind" aria-hidden="true"></div>
+   <article id="swipeCard" aria-labelledby="swipeTitle"></article>
+  </div>
+  <div id="swipeFoot">
+   <div class="decisionRow">
+    <button type="button" id="swipeNo" title="Dislike" aria-label="Dislike"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <button type="button" id="swipeInfo" title="Details and feedback" aria-label="Item information and feedback" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r="1.15" fill="currentColor" stroke="none"/></svg></button>
+    <button type="button" id="swipeYes" title="Like" aria-label="Like"><svg aria-hidden="true"><use href="#check"/></svg></button>
+   </div>
+   <div id="swipeHint" role="status"></div>
+  </div>
+  <div id="deckEnd" hidden>
+   <svg aria-hidden="true"><use href="#check"/></svg>
+   <h2>You’re caught up</h2>
+   <p id="deckRecap"></p>
+   <button type="button" class="primary" id="backToGrid">Back to the grid</button>
+   <button type="button" class="under" id="reviewSwipe">Review again</button>
+  </div>
+  <div id="announcePiece" role="status" aria-atomic="true"></div>
+ </div>
+</dialog>
+
 <dialog id="profile" aria-labelledby="profileTitle" aria-describedby="profileNote">
 <button id="profileClose" type="button" aria-label="Close settings" class="x" data-action="profile-close" hidden><svg><use href="#close"/></svg></button>
 <div class="eyebrow" id="profileKicker">Garden Edit</div>
@@ -827,7 +1043,7 @@ function setColor(id,key){
  if(inside){
   paintProduct(byId.get(id));el('modal').scrollTop=scroll;
   if(key&&!key.startsWith('#'))el('panel').querySelector('[data-color="'+key+'"]')?.focus?.({preventScroll:true});
- }else if(key)el('item-'+id)?.querySelector('[data-color="'+key+'"]')?.focus?.({preventScroll:true});
+ }else if(key)el('item-'+id)?.querySelector('.paletteButton')?.focus?.({preventScroll:true});
 }
 function fitActions(p){
  if(!p.bed)return '';
@@ -988,7 +1204,7 @@ function refreshReaction(a,p){
  save.setAttribute('aria-pressed',picks[active].has(p.id));
  down.setAttribute('aria-label','Dislike '+p.name+' for '+active);
  down.setAttribute('aria-pressed',dislikes[active].has(p.id));
- a.querySelector('.picked').innerHTML=itemMark(p.id);
+ a.querySelector('.picked').innerHTML=galleryMark(p.id);
 }
 const extraPhotos=window.catalogPhotos;
 for (const p of items) if(p.archived)p.image=extraPhotos[p.id];
@@ -997,22 +1213,59 @@ for (const p of items) p.image=window.catalogPhotos[p.id];
 function photo(p,detail=false){
  return `<img alt="${p.name} — ${p.finish}" data-photo="${p.id}" loading="${detail||preferred.has(p.id)?'eager':'lazy'}" decoding="async" class="${p.look}" referrerpolicy="no-referrer" src="${escapeText(p.image)}">`;
 }
-function card(p){p=present(p);const saved=picks[active].has(p.id);
+function galleryColors(p){
+ const base=byId.get(p.id),custom=colors[active].get(p.id);
+ if(!base.variants?.length&&!custom)return '';
+ const hex=custom?.startsWith('#')?custom:chosen(base)?.hex||base.hex;
+ const dots=[...new Set([hex,base.hex,...(base.variants||[]).map(v=>v.hex)].filter(Boolean))].slice(0,3);
+ return `<button type="button" class="paletteButton" data-finishes="${p.id}" aria-label="Colors for ${escapeText(p.name)}" title="Choose a color" aria-expanded="false" aria-controls="palette-${p.id}">${dots.map(col=>'<i style="--finish:'+col+'"></i>').join('')}</button>`;
+}
+function galleryMark(id){
+ const partner=people.find(u=>u!==active);
+ if(picks[active].has(id)&&picks[partner].has(id))return '<span class="tag b">'+icon('overlap')+'Match</span>';
+ const otherVote=picks[partner].has(id)?'thumbUp':dislikes[partner].has(id)?'thumbDown':'';
+ if(!otherVote)return '';
+ return '<span class="tag '+(otherVote==='thumbDown'?'down':partner==='Gabby'?'g':'')+'">'+icon(otherVote)+partner+'</span>';
+}
+function card(p){
+ p=present(p);
+ const palette=galleryColors(p),base=byId.get(p.id);
+ const choices=palette?`<div id="palette-${p.id}" class="paletteTray" hidden>${base.variants?.length?swatches(p).split('<div class="partnerColor">')[0]:'<button class="under" data-id="'+p.id+'">Edit color idea</button>'}</div>`:'';
  return `<article class="card" id="item-${p.id}" data-colors="${colorState(p.id)}">
  <div class="photoFrame">
- <button type="button" class="pic" data-id="${p.id}" aria-label="View ${p.name} in ${p.finish}">${photo(p)}<span class="picked">${itemMark(p.id)}</span></button>
+ <button type="button" class="pic" data-id="${p.id}" aria-label="View ${escapeText(p.name)} in ${escapeText(p.finish)}">${photo(p)}<span class="picked">${galleryMark(p.id)}</span></button>
+ ${choices}
+ <div class="pieceControls">
+ <button type="button" class="addNote" data-note="${p.id}" data-count="${noteOwners(p.id).length}" title="${noteLabel(p)}" aria-label="${noteLabel(p)}" aria-describedby="notes-${p.id}">${icon('comment')}</button>
+ ${palette}
  <a class="storeLink" rel="noopener noreferrer" href="${p.url}" target="_blank" title="Open at ${p.brand}" aria-label="View ${p.name} at ${p.brand}">${icon('storeArrow')}</a>
- <button type="button" class="addNote" data-note="${p.id}" data-count="${noteOwners(p.id).length}" title="${noteLabel(p)}" aria-label="${noteLabel(p)}">${icon('comment')}</button>
- <div class="reactions">
  <button class="dislike" data-dislike="${p.id}" title="Dislike" aria-label="Dislike ${p.name} for ${active}" aria-pressed="${dislikes[active].has(p.id)}">${icon('thumbDown')}</button>
- <button class="save" data-save="${p.id}" title="Like" aria-label="Like ${p.name} for ${active}" aria-pressed="${saved}">${icon('thumbUp')}</button>
+ <button class="save" data-save="${p.id}" title="Like" aria-label="Like ${p.name} for ${active}" aria-pressed="${picks[active].has(p.id)}">${icon('thumbUp')}</button>
  </div></div>
- <div class="meta"><span class="maker">${p.brand}</span><span class="price">${price(p)}</span></div>
- <button class="name" data-id="${p.id}">${p.name}</button><div class="finish">${p.finish}</div>
- ${swatches(p)}
- <div class="line"><span>${p.id}${p.cat==='B'?' · Per '+(p.unit||'shade'):''}</span>${p.wood?'<span class="tone '+p.wood+'">'+(p.wood==='oak'?'Oak finish':'Check wood tone')+'</span>':''}</div>
- <button class="notePreview" type="button" data-note="${p.id}" aria-label="Read feedback on ${p.name}">${notePreview(p.id)}</button></article>`;
+ <span class="notePreview" hidden id="notes-${p.id}">${notePreview(p.id)}</span></article>`;
 }
+let openPalette='';
+function closePalette(){
+ if(!openPalette)return;
+ const panel=el('palette-'+openPalette);
+ if(panel)panel.hidden=true;
+ el('item-'+openPalette)?.querySelector('.paletteButton')?.setAttribute('aria-expanded',false);
+ openPalette='';
+}
+function togglePalette(id,button){
+ const match=openPalette===id;
+ closePalette();
+ if(match)return;
+ openPalette=id;
+ button.setAttribute('aria-expanded',true);
+ el('palette-'+id).hidden=false;
+}
+document.addEventListener('keydown',e=>{
+ if(openPalette&&e.key==='Escape'){
+  e.preventDefault();el('item-'+openPalette)?.querySelector('.paletteButton')?.focus({preventScroll:true});closePalette()
+ }
+});
+
 // The anchor stays in the document flow while the controls stick to the header.
 function firstResult(force=false){
  const extra=el('catalogStart').getBoundingClientRect().top-el('masthead').getBoundingClientRect().bottom;
@@ -1097,6 +1350,8 @@ function render(){
  el('filterReadout').hidden=!filters.length;
  el('filterReadout').innerHTML=filters.map(k=>el(k).selectedOptions[0].textContent).join(' · ')+(filters.includes('budget')?' · Uses the low end of each range.':'')+'<button class="under" data-action="clear">Clear filters</button>';
  let result=filterRows();
+ el('swipeFab').hidden=!result.length;
+ if(deck)refreshDeck();
  el('count').textContent=result.length+' piece'+(result.length===1?'':'s');
  el('done').textContent='Show '+el('count').textContent;
  const grid=el('cards');
@@ -1138,11 +1393,11 @@ function paintProduct(p){
  p=present(p);
  const saved=picks[active].has(p.id);
  detail=p.id;
- show(`<div class="details"><div class="focus"><button type="button" data-action="zoom" aria-label="Enlarge photo of ${p.name}">${photo(p,true)}<span class="enlarge" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button></div><div class="text">
+ show(`<div class="details"><div class="focus"><button type="button" data-action="zoom" aria-label="Enlarge photo of ${p.name}">${photo(p,true)}<span class="enlarge" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span></button>${p.openKey?`<button type="button" class="bedSwitch" data-action="open-photo" aria-pressed="false">See open bed</button>`:""}</div><div class="text">
  <div class="eyebrow">${p.id} &nbsp; / &nbsp; ${p.brand}</div><h2 id="dialogTitle">${p.name}</h2>
  <p>${p.finish}</p><div class="price">${price(p)}${!p.quote&&p.cat==='B'?' per '+(p.unit||'shade'):member(p,'N')&&!p.quote?' each · '+values(p).map(n=>currency(2*n)).join('–')+' for two':''}</div>
  ${swatches(p,true)}${guestLine(p)}${fitActions(p)}
- ${p.openKey?'<button class="under preview-bed" data-action="open-photo">See open bed</button>':''}
+
  ${alternateInfo(p)?'<p>'+alternateInfo(p)+'</p>':''}${itemMark(p.id)}
  <div class="actions"> <button class="control dislike" aria-pressed="${dislikes[active].has(p.id)}" data-dislike="${p.id}">${icon('thumbDown')}${dislikes[active].has(p.id)?'Disliked':'Dislike'}</button>
  <button class="control save ${saved?'liked':''}" aria-pressed="${saved}" data-save="${p.id}">${icon('thumbUp')}${saved?'Liked':'Like'}</button>
@@ -1179,6 +1434,7 @@ function tryBed(room){
   if(mw<54||ml<75||mw>60||ml>80)return;
  }
  el('modal').close();
+ if(deck)endSwipe();
  const destination=group==='primary'?'D':'G';
  if(cat!==destination||mode!=='all'){mode='all';selectCategory(destination,true)}
  const box=el('bedFit');
@@ -1239,7 +1495,12 @@ function exportList(){
 }
 document.addEventListener('click',async e=>{
  dismissFilters(e);
+ if(openPalette&&!e.target.closest('.paletteButton'))closePalette();
  let b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.finishes){togglePalette(d.finishes,b);return}
+ if((d.save||d.dislike)&&deck&&el('modal').open&&swipeCurrent()===(d.save||d.dislike)){
+  el('modal').close();castSwipe(d.save?1:-1);return
+ }
  if(d.color!==undefined&&d.piece){setColor(d.piece,d.color);return}
  if(d.user){pickUser(d.user);return}
  if(d.view){switchView(d.view);return}
@@ -1272,7 +1533,7 @@ document.addEventListener('click',async e=>{
  case 'trybed':tryBed(d.room);break;
  case 'open-photo':{
   const p=byId.get(detail),img=el('panel').querySelector('.focus img');
-  if(img&&p.openKey){const showOpen=b.textContent==='See open bed';img.src=showOpen?extraPhotos[p.openKey]:present(p).image;img.alt=p.name+(showOpen?' as an open bed':' as a sofa');b.textContent=showOpen?'See sofa':'See open bed'}break}
+  if(img&&p.openKey){const showOpen=b.textContent==='See open bed';img.src=showOpen?extraPhotos[p.openKey]:present(p).image;img.alt=p.name+(showOpen?' as an open bed':' as a sofa');b.textContent=showOpen?'See sofa':'See open bed';b.setAttribute('aria-pressed',String(showOpen))}break}
  case 'saveIdea':setColor(detail,el('ideaColor').value);break;
  case 'archive':el('profile').close();detail='';show('<div class="text"><h2 id="dialogTitle">Earlier twin ratings</h2><p>Outside the guest room size range.</p>'+items.filter(p=>p.archived&&hasHistory(p.id)).map(p=>'<p><button class="under" data-id="'+p.id+'">'+p.name+'</button></p>'+itemMark(p.id)+notePreview(p.id)).join('')+'</div>');break;
  case 'up':window.scrollTo(0,0);break;
@@ -1300,6 +1561,7 @@ el('modal').addEventListener('close',()=>{
  detail='';
  if(feedbackChanged&&(el('noteFilter').value||el('searchBox').value))render();
  feedbackChanged=false;
+ if(deck)refreshDeck();
 });
 el('modal').addEventListener('click',e=>{if(e.target===el('modal')&&e.target.closest('dialog')===el('modal')){const r=el('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el('modal').close()}});
 function dismissFilters(e){
@@ -1312,6 +1574,175 @@ document.addEventListener('keydown',e=>{
 el('category').addEventListener('change',e=>selectCategory(e.target.value));
 el('searchBox').addEventListener('input',refine);
 for(const id of [...filterFields,'sorting'])el(id).addEventListener('change',refine);
+// Freeze the order for the session. Votes, notes and finishes keep using the shared board.
+const swipeDialog=el('swipeMode'), swCard=el('swipeCard');
+let deck=null, gesture=null;
+const ownVote=id=>picks[active].has(id)?1:dislikes[active].has(id)?-1:0;
+const swipeCurrent=()=>deck?.ids[deck.index];
+function startSwipe(review=false){
+ const pool=review&&deck?deck.pool:filterRows().map(p=>p.id);
+ if(!pool.length)return;
+ closePalette();openFilters(false);
+ const ids=review?pool.slice():pool.filter(id=>!ownVote(id));
+ deck={pool,ids,user:active,index:0,review,history:[],busy:false,lastPaint:''};
+ if(!swipeDialog.open)swipeDialog.showModal();
+ drawSwipe();
+ el('doneSwiping').focus({preventScroll:true});
+}
+function endSwipe(){
+ if(!deck)return;
+ deck=null;gesture=null;
+ if(swipeDialog.open)swipeDialog.close();
+ swCard.innerHTML='';el('deckBehind').innerHTML='';
+ render();
+}
+function restoreSwipeCard(){
+ swCard.removeAttribute('style');
+ swCard.removeAttribute('data-drag');
+ swCard.removeAttribute('data-vote');
+ el('deckBehind').removeAttribute('style');
+}
+function paintFace(id){
+ const p=present(byId.get(id)),prior=ownVote(id);
+ return `<div class="deckPhoto">${photo(p,true)}
+  ${prior?'<span class="oldVote">'+icon(prior>0?'thumbUp':'thumbDown')+(prior>0?'Liked':'Disliked')+'</span>':''}</div>
+  <div class="deckDescription"><div class="deckMeta"><span class="maker">${escapeText(p.brand)}</span><span class="price">${price(p)}</span></div>
+  <h2>${escapeText(p.name)}</h2><p>${escapeText(p.finish)}</p></div>`;
+}
+function drawSwipe(message=''){
+ if(!deck||deck.busy||gesture||!swipeDialog.open)return;
+ const id=swipeCurrent(), next=deck.ids[deck.index+1],n=deck.ids.length;
+ el('undoSwipe').disabled=!deck.history.length;
+ el('swipeStage').hidden=el('swipeFoot').hidden=!id;
+ el('deckEnd').hidden=!!id;
+ el('swipeProgress').textContent=deck.user+(id?' · '+(deck.index+1)+' of '+n:'');
+ restoreSwipeCard();
+ if(!id){
+  deck.lastPaint='';swCard.innerHTML='';el('deckBehind').innerHTML='';
+  const total=deck.pool.length,likes=deck.pool.filter(i=>picks[active].has(i)).length,common=deck.pool.filter(i=>who(i).length===2).length;
+  el('deckRecap').textContent='You’ve rated '+total+' piece'+(total===1?'':'s')+' in this view. '+likes+' liked · '+common+(common===1?' match':' matches');
+  el('announcePiece').textContent='You’re caught up. '+el('deckRecap').textContent;
+  el('backToGrid').focus({preventScroll:true});
+  return;
+ }
+ const p=present(byId.get(id));
+ const key=[id,colorState(id),ownVote(id),next&&colorState(next),next&&ownVote(next)].join(':');
+ if(deck.lastPaint!==key){
+  swCard.innerHTML=paintFace(id).replace('<h2>','<h2 id="swipeTitle">')+'<span class="directionMark" aria-hidden="true">'+icon('close')+icon('check')+'</span>';
+  el('deckBehind').hidden=!next;
+  el('deckBehind').innerHTML=next?paintFace(next):'';
+  deck.lastPaint=key;
+ }
+ el('swipeHint').textContent=message||'Swipe left to dislike or right to like';
+ el('announcePiece').textContent=(deck.index+1)+' of '+n+'. '+p.name+', '+p.brand+', '+price(p)+'. '+p.finish;
+}
+function refreshDeck(){
+ if(!deck||deck.busy||gesture||el('modal').open)return;
+ // A vote made on another device before this round started should never be overwritten silently.
+ if(!deck.review){
+  const rest=deck.ids.slice(deck.index).filter(id=>!ownVote(id));
+  deck.ids.splice(deck.index,deck.ids.length-deck.index,...rest);
+ }
+ drawSwipe();
+}
+function saveVote(id,value){
+ if(ownVote(id)===value)return;
+ picks[active].delete(id);dislikes[active].delete(id);
+ if(value)(value===1?picks:dislikes)[active].add(id);
+ store();
+}
+function finishFlight(state,message){
+ if(deck!==state||!state.busy)return;
+ state.busy=false;
+ drawSwipe(message);
+}
+function castSwipe(value){
+ const state=deck,id=swipeCurrent();
+ if(!id||state.busy||active!==state.user||el('modal').open||gesture)return;
+ const before=ownVote(id);
+ if(!state.review&&before){refreshDeck();return}
+ state.busy=true;
+ state.history.push({id,before,after:value,index:state.index});
+ saveVote(id,value);
+ state.index++;
+ const msg=value>0&&who(id).length===2?'It’s a match! You both liked this piece.':'';
+ if(!swCard.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+  finishFlight(state,msg);return
+ }
+ const w=swCard.getBoundingClientRect().width;
+ const from=swCard.style.transform||'translate3d(0,0,0) rotate(0deg)';
+ swCard.setAttribute('data-vote',value>0?'yes':'no');
+ swCard.style.setProperty('--mark','1');
+ const flight=swCard.animate([{transform:from,opacity:1},{transform:'translate3d('+value*w*1.35+'px,-24px,0) rotate('+value*14+'deg)',opacity:0}],{duration:220,easing:'cubic-bezier(.4,0,.75,.45)'});
+ el('deckBehind').style.transform='none';
+ flight.finished.then(()=>finishFlight(state,msg),()=>finishFlight(state,msg));
+}
+function undoSwipe(){
+ if(!deck||deck.busy||gesture||active!==deck.user||!deck.history.length||el('modal').open)return;
+ const prior=deck.history.pop();
+ if(ownVote(prior.id)!==prior.after){
+  drawSwipe('Changed on another device. Vote kept.');return
+ }
+ saveVote(prior.id,prior.before);
+ deck.index=prior.index;
+ drawSwipe('Last swipe undone');
+ if(!deck.history.length)el('swipeInfo').focus({preventScroll:true});
+}
+function showSwipeDetails(){
+ if(!swipeCurrent()||deck.busy||gesture||el('modal').open)return;
+ paintProduct(byId.get(swipeCurrent()));
+}
+function swipeDistance(dx,dy,width,ms){
+ const x=Math.abs(dx);
+ return x>Math.abs(dy)*1.3&&(x>=Math.max(52,width*.24)||(x>=38&&x/Math.max(ms,1)>.65))?Math.sign(dx):0;
+}
+function releaseDrag(event,cancel=false){
+ const g=gesture;
+ if(!g||event&&event.pointerId!==g.id)return;
+ gesture=null;
+ const dir=cancel?0:swipeDistance(event.clientX-g.x,event.clientY-g.y,g.w,event.timeStamp-g.start);
+ if(dir){castSwipe(dir);return}
+ restoreSwipeCard();
+ if(deck&&!deck.busy)refreshDeck();
+}
+swCard.addEventListener('pointerdown',e=>{
+ if(gesture){releaseDrag(null,true);return}
+ if(e.isPrimary===false||e.button!==0||!deck||deck.busy||el('modal').open||!swipeCurrent())return;
+ gesture={x:e.clientX,y:e.clientY,start:e.timeStamp,id:e.pointerId,w:swCard.getBoundingClientRect().width};
+ swCard.setPointerCapture?.(e.pointerId);
+});
+swCard.addEventListener('pointermove',e=>{
+ const g=gesture;
+ if(!g||e.pointerId!==g.id)return;
+ const x=e.clientX-g.x,y=e.clientY-g.y;
+ if(Math.abs(x)<5&&!g.moving)return;
+ g.moving=true;
+ const f=Math.min(1,Math.abs(x)/(.24*g.w));
+ swCard.setAttribute('data-drag','true');swCard.setAttribute('data-vote',x>0?'yes':'no');
+ swCard.style.setProperty('--mark',String(f));
+ swCard.style.transform='translate3d('+x+'px,'+Math.max(-36,Math.min(36,y*.23))+'px,0) rotate('+Math.max(-14,Math.min(14,x/g.w*15))+'deg)';
+ el('deckBehind').style.transform='translateY('+(10-10*f)+'px) scale('+(0.953+f*.047)+')';
+});
+swCard.addEventListener('pointerup',e=>releaseDrag(e));
+for(const name of ['pointercancel','lostpointercapture'])swCard.addEventListener(name,e=>releaseDrag(e,true));
+swCard.addEventListener('dragstart',e=>e.preventDefault());
+window.addEventListener?.('blur',()=>releaseDrag(null,true));
+el('swipeFab').addEventListener('click',()=>startSwipe());
+el('doneSwiping').addEventListener('click',endSwipe);
+el('backToGrid').addEventListener('click',endSwipe);
+el('reviewSwipe').addEventListener('click',()=>startSwipe(true));
+el('undoSwipe').addEventListener('click',undoSwipe);
+el('swipeInfo').addEventListener('click',showSwipeDetails);
+el('swipeNo').addEventListener('click',()=>castSwipe(-1));
+el('swipeYes').addEventListener('click',()=>castSwipe(1));
+swipeDialog.addEventListener('cancel',e=>{e.preventDefault();endSwipe()});
+swipeDialog.addEventListener('close',()=>{if(!swipeDialog.open)endSwipe()});
+swipeDialog.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||el('modal').open)return;
+ const action={ArrowRight:()=>castSwipe(1),ArrowLeft:()=>castSwipe(-1),i:showSwipeDetails,Backspace:undoSwipe};
+ if(Object.hasOwn(action,e.key)){e.preventDefault();action[e.key]()}
+});
+
 el('credit').textContent=items.filter(p=>!p.archived).length+' selections in total. Includes Article, Cozey, Design Within Reach, Rejuvenation, Schoolhouse, Sundays and West Elm. Window treatments come from specialist makers. Prices for custom sizes are estimates until you measure. Swatches are approximate. Confirm the selected color on the store page. Prices are estimates in USD as of December 16, 2026. Wood filters describe the visible finish, including veneers. Check samples against the dining set. Promotions and stock change. The main photos are saved with the catalog. Some alternate photos load from retailers. Retailers may show other finishes and sizes. Check dimensions before ordering.';
 if(!available)el('storage').textContent='Copy your picks before leaving. Local storage is unavailable in this browser.';
 else if(preview)el('storage').textContent=storageWarning;
