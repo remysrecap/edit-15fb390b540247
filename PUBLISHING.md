@@ -29,8 +29,11 @@ Use `--sync=../draft-sync.js` only for an intentional sync change. For a release
 
 ## Release and verify
 
-Run `node _tools/release.mjs check --base="$(git rev-parse origin/main)"` with a current remote reference to compare product identities to the live catalog. Check the diff and add only the reviewed files. Confirm the page loads, both profile views work, and Swipe and Our picks open. Use isolated test storage and a mock sync endpoint for test votes.
+Run `node _tools/release.mjs check --base="$(git rev-parse origin/main)"` with a current remote reference. The base comparison checks product identities, legacy color mappings, browser storage keys, the sync address and which files will be published. The standalone check only validates the current files.
 
-Stage the assets first and the index last. Check the staged bytes, then fast-forward main once to the reviewed commit. Stop and reconcile if main has moved. Wait for Pages deployment to succeed. Open the site with `?v=` followed by the new commit ID and check the Settings build matches the local check. On an older phone tab use **Settings → Load latest** once pending edits finish syncing. Keep the same site origin and storage keys.
+1. Review the diff before pushing. Staging is public. Include only the intended changes. Confirm the page loads, both profiles open, and Swipe and Our picks work. Use isolated test storage and a mock sync endpoint for test votes.
+2. Stage all new assets before the index or include them together. Push to `board-release`. The **Check gallery release** workflow runs when the index, validation tools, release guide or workflow changes. Asset uploads alone do not trigger a run. GitHub compares the staged revision with the current main branch. The job has read access only.
+3. Confirm the check passed for the exact staging commit you intend to release. Inspect any failure before proceeding. If main has moved, reconcile the edits and check again. Fast-forward main to the verified staging commit without forcing the update. The check itself never publishes.
+4. Wait for Pages deployment to succeed. Open the site with `?v=` followed by the new commit ID. Check that the Settings version matches the build ID in the check output. On an older phone tab use **Settings → Load latest** once pending edits finish syncing.
 
-For rollback, restore the previous index in a new commit after checking its referenced files are present. Do not reset the branch, delete shared records or clear browser storage.
+For rollback, restore the last working interface and styles in a new release. Preserve all current product IDs, including any recent additions. Archive unwanted items. Do not reset the branch, delete shared records or clear browser storage.
