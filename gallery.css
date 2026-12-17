@@ -1234,6 +1234,19 @@ html[data-bars-hidden] #collectionTabs{pointer-events:none}
  #cards .imageControls .paletteTray :is(.swatch,.moreColors,.swatch i){transition:none}
 }
 
+/* Downvotes tuck the thumb down once. Reserve sparks and the halo for likes. */
+.voteBurst.negative,.voteBurst.negative::before,.voteBurst.negative i{display:none;animation:none}
+.dislike:has(> .voteBurst.negative) svg{transform:none!important}
+@keyframes thumbDip{
+ 0%{translate:var(--nudge,0px) 0;scale:1;animation-timing-function:cubic-bezier(.35,0,.66,1)}
+ 38%{translate:var(--nudge,0px) 4px;scale:.93;animation-timing-function:cubic-bezier(.22,.82,.34,1)}
+ 78%{translate:var(--nudge,0px) -.65px;scale:1;animation-timing-function:ease-in-out}
+ 100%{translate:var(--nudge,0px) 0;scale:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .dislike:has(> .voteBurst.negative) svg{animation:thumbDip .29s both}
+}
+
 /* The panel scrolls independently of the animated dialog. Its fixed close and
    voting controls always share the dialog's origin, even after scrolling. */
 @media(max-width:720px){
