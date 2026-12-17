@@ -317,8 +317,8 @@ button.swatch{display:grid;place-items:center;width:34px;min-height:36px;positio
 .moreColors{font-size:.82rem;font-weight:550;min-width:32px;height:36px}
 .partnerColor{display:flex;align-items:center;gap:6px;color:var(--muted);line-height:1.4;font-size:.8rem;margin:4px 0}
 .partnerColor>span{width:13px;height:13px;flex-shrink:0}
-.finishPicker{margin:13px 0 14px;padding:12px 0;border-block:1px solid var(--line)}
-.finishPicker .swatches{margin:3px 0 6px -6px;gap:1px}
+.finishPicker{margin:21px 0 16px;padding:0}
+.finishPicker .swatches{margin:5px 0 0 -6px;gap:1px}
 .finishPicker button.swatch{width:42px;height:42px}
 .finishPicker .swatch i{width:28px;height:28px}
 .finishLabel{font-size:.9rem;color:var(--muted)}
@@ -915,6 +915,13 @@ svg .activeIcon{display:none}
  #modal .details .actions{padding-block:7px calc(7px + env(safe-area-inset-bottom,0px))}
 }
 
+/* Use space to group the price, finishes and notes. */
+#modal .details .feedbackBox{border:0;padding:0;margin:23px 0 15px;gap:10px}
+#modal #feedback{background:#f4f4f4;border:0;border-radius:12px;padding:13px 14px;color:#222}
+#modal #feedback::placeholder{color:#686868;opacity:1}
+#modal #feedback:focus{background:#f7f7f7;outline:2px solid var(--olive);outline-offset:1px}
+@media(max-width:720px){#modal #feedback{resize:none}}
+
 /* Reserve space for the floating tab bar. */
 :root{--mast:0px;--tab-offset:calc(22px + env(safe-area-inset-bottom,0px));--tab-height:62px}
 html{scroll-padding-block:calc(var(--toolbar) + 5px) calc(var(--tab-height) + var(--tab-offset) + 12px)}
@@ -930,9 +937,11 @@ html{scroll-padding-block:calc(var(--toolbar) + 5px) calc(var(--tab-height) + va
  padding:38px 0 var(--tab-offset);background:linear-gradient(to bottom,#fff0,#ffffff35 50%,#ffffffa8)
 }
 #collectionTabs{
- --edge:6px;--gear-size:96px;--slide:0%;--unit:calc((100% - 2 * var(--edge))/5);
+ --edge:6px;--gear-size:104px;--slide:0%;--tab-gap:4px;
+ /* Give all five controls the same pitch, independent of the gear hit area. */
+ --unit:calc((100% - 2 * var(--edge) - 4 * var(--tab-gap))/5);
  width:min(610px,calc(100% - 28px));height:var(--tab-height);padding:var(--edge);position:relative;isolation:isolate;
- pointer-events:auto;display:grid;grid-template-columns:repeat(3,20%) minmax(0,1fr) var(--gear-size);gap:0;
+ pointer-events:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--tab-gap);
  border:1px solid #ffffffd9;border-radius:999px;background:#fafbf9f7;
  box-shadow:0 9px 32px #151d1221,0 2px 6px #20271910,0 0 0 .6px #151c121a,inset 0 1px 1px #fff,inset 0 -1px 1px #202a150d
 }
@@ -942,8 +951,8 @@ html{scroll-padding-block:calc(var(--toolbar) + 5px) calc(var(--tab-height) + va
   -webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%)
  }
 }
-#collectionTabs:has([data-view=saved][aria-pressed=true]){--slide:100%}
-#collectionTabs:has([data-view=both][aria-pressed=true]){--slide:calc(350% - var(--gear-size)/2)}
+#collectionTabs:has([data-view=saved][aria-pressed=true]){--slide:calc(100% + var(--tab-gap))}
+#collectionTabs:has([data-view=both][aria-pressed=true]){--slide:calc(300% + 3 * var(--tab-gap))}
 #collectionTabs::before{
  content:"";position:absolute;z-index:-1;inset:var(--edge) auto var(--edge) var(--edge);width:var(--unit);
  background:#3849211c;border-radius:100px;box-shadow:inset 0 0 0 .5px #29351c09;
@@ -960,7 +969,7 @@ html{scroll-padding-block:calc(var(--toolbar) + 5px) calc(var(--tab-height) + va
 #collectionTabs button span{margin-left:6px;min-width:19px;height:19px;padding-inline:4px;font-size:.74rem;line-height:1;background:#3237270e;font-weight:500;font-variant-numeric:tabular-nums}
 #collectionTabs button[aria-pressed=true] span{color:white;background:var(--olive)}
 #collectionTabs #swipeFab{
- width:calc(100% - 6px);justify-self:center;color:white;background:linear-gradient(155deg,#545d3c,var(--olive) 75%);
+ width:100%;justify-self:center;color:white;background:linear-gradient(155deg,#545d3c,var(--olive) 75%);
  box-shadow:inset 0 1px 1px #ffffff4d,inset 0 -1px 1px #1c22133b,0 2px 4px #252f1e20;font-weight:555
 }
 #collectionTabs #swipeFab:disabled{opacity:.45;cursor:default;box-shadow:none}
@@ -977,13 +986,13 @@ footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
  #collectionTabs{--edge:5px}
 }
 @media(max-width:640px){
- #collectionTabs{--gear-size:44px;width:min(460px,calc(100% - 24px))}
+ #collectionTabs{--gear-size:44px;--tab-gap:3px;width:min(460px,calc(100% - 24px))}
  #collectionTabs button span,#collectionTabs button em{display:none}
  #collectionTabs button{font-size:clamp(.8rem,3.4vw,.92rem);letter-spacing:-.008em}
- #collectionTabs #swipeFab{width:calc(100% - 2px)}
+
 }
 @media(max-width:365px){
- #collectionTabs{width:calc(100% - 14px);--edge:4px;--tab-height:56px}
+ #collectionTabs{width:calc(100% - 14px);--edge:4px;--tab-gap:2px;--tab-height:56px}
  #collectionTabs button{font-size:clamp(.72rem,3.55vw,.8rem);letter-spacing:-.015em}
 }
 @media(max-height:480px){
@@ -1060,7 +1069,7 @@ footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
 #tools :is(.sort,#filterbtn):is([data-active=true],[aria-expanded=true]){background:var(--green-coat);color:white;border-color:transparent;box-shadow:var(--green-rim)}
 #tools #filterbtn #nf{background:var(--olive);color:white}
 #tools .sort:not(:focus-visible){outline:0}
-#collectionTabs #settings{width:100%;margin:0;gap:5px}
+#collectionTabs #settings{width:min(100%,var(--gear-size));justify-self:center;margin:0;gap:5px}
 #settings .gearMark{position:relative;display:grid;place-items:center;width:23px;height:23px}
 #collectionTabs #settings[data-sync]::after{right:auto;left:calc(50% - 25px);top:calc(50% - 13px);width:7px;height:7px;box-shadow:0 0 0 1.5px #fff}
 #profile #roomsLink{width:100%;min-height:48px;padding:10px 16px;margin:18px 0 0;gap:10px;font-size:.96rem}
@@ -1157,6 +1166,21 @@ footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
  #tools #pieceTypes{max-width:50%}
  #tools .searchGroup #pieceTypes #categoryTrigger{padding-inline:7px;gap:4px;font-size:.8rem}
  #tools .searchGroup #searchBox::placeholder{font-size:.82rem}
+}
+
+/* Keep the layout and scroll position stable. The fades travel with the bars. */
+#browse,.swipeDock{
+ transition:transform .32s cubic-bezier(.18,.84,.26,1),opacity .22s ease-out;
+}
+html[data-bars-hidden] :is(#browse,.swipeDock){
+ pointer-events:none;opacity:0;
+ transition:transform .245s cubic-bezier(.38,0,.68,.32),opacity .18s ease-in .035s
+}
+html[data-bars-hidden] #browse{transform:translateY(calc(-100% - var(--fade-length)))}
+html[data-bars-hidden] .swipeDock{transform:translateY(calc(100% + 8px))}
+html[data-bars-hidden] #collectionTabs{pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+ #browse,.swipeDock,html[data-bars-hidden] :is(#browse,.swipeDock){transition:none}
 }
 
 /* The panel scrolls independently of the animated dialog. Its fixed close and
