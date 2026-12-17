@@ -938,10 +938,10 @@ html{scroll-padding-block:calc(var(--toolbar) + 5px) calc(var(--tab-height) + va
 }
 #collectionTabs{
  --edge:6px;--gear-size:104px;--slide:0%;--tab-gap:4px;
- /* Reserve the gear itself, then divide the available width across the four text buttons. */
- --unit:calc((100% - 2 * var(--edge) - 4 * var(--tab-gap) - var(--gear-size))/4);
- width:min(610px,calc(100% - 28px));height:var(--tab-height);padding:var(--edge);position:relative;isolation:isolate;
- pointer-events:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) var(--gear-size);gap:var(--tab-gap);
+ /* Reserve the gear itself, then divide the available width across the three text buttons. */
+ --unit:calc((100% - 2 * var(--edge) - 3 * var(--tab-gap) - var(--gear-size))/3);
+ width:min(482px,calc(100% - 28px));height:var(--tab-height);padding:var(--edge);position:relative;isolation:isolate;
+ pointer-events:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) var(--gear-size);gap:var(--tab-gap);
  border:1px solid #ffffffd9;border-radius:999px;background:#fafbf9f7;
  box-shadow:0 9px 32px #151d1221,0 2px 6px #20271910,0 0 0 .6px #151c121a,inset 0 1px 1px #fff,inset 0 -1px 1px #202a150d
 }
@@ -951,8 +951,7 @@ html{scroll-padding-block:calc(var(--toolbar) + 5px) calc(var(--tab-height) + va
   -webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%)
  }
 }
-#collectionTabs:has([data-view=saved][aria-pressed=true]){--slide:calc(100% + var(--tab-gap))}
-#collectionTabs:has([data-view=both][aria-pressed=true]){--slide:calc(300% + 3 * var(--tab-gap))}
+#collectionTabs:has([data-view=picks][aria-pressed=true]){--slide:calc(200% + 2 * var(--tab-gap))}
 #collectionTabs::before{
  content:"";position:absolute;z-index:-1;inset:var(--edge) auto var(--edge) var(--edge);width:var(--unit);
  background:#3849211c;border-radius:100px;box-shadow:inset 0 0 0 .5px #29351c09;
@@ -986,15 +985,15 @@ footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
  #collectionTabs{--edge:5px}
 }
 @media(max-width:640px){
- #collectionTabs{--gear-size:44px;--tab-gap:3px;width:min(460px,calc(100% - 24px))}
+ #collectionTabs{--gear-size:44px;--tab-gap:3px;width:min(398px,calc(100% - 24px))}
  #collectionTabs button span,#collectionTabs button em{display:none}
  #collectionTabs #settings{height:44px;align-self:center}
- #collectionTabs button{font-size:clamp(.8rem,3.4vw,.92rem);letter-spacing:-.008em}
+ #collectionTabs button{font-size:clamp(.86rem,3.6vw,.92rem);letter-spacing:-.008em}
 
 }
 @media(max-width:365px){
  #collectionTabs{width:calc(100% - 14px);--edge:4px;--tab-gap:2px;--tab-height:56px}
- #collectionTabs button{font-size:clamp(.72rem,3.55vw,.8rem);letter-spacing:-.015em}
+ #collectionTabs button{font-size:clamp(.8rem,3.85vw,.86rem);letter-spacing:-.015em}
 }
 @media(max-height:480px){
  :root{--tab-height:54px;--tab-offset:calc(6px + env(safe-area-inset-bottom,0px))}
@@ -1265,6 +1264,54 @@ html[data-bars-hidden] #collectionTabs{pointer-events:none}
   @starting-style{#styleEditor[open]{transform:translateY(100%)}}
  }
 }
+
+#savedHead[hidden]{display:none}
+#savedHead{display:block;padding:10px 0 12px}
+#savedHead .styleHeading{margin-bottom:18px}
+#savedHead #bigtitle{margin:0;font-size:clamp(1.72rem,4vw,2.18rem);line-height:1.1}
+.pickSwitches,.pickPeople,.pickKinds{display:flex;align-items:center}
+.pickSwitches{gap:20px;flex-wrap:wrap}
+.pickPeople{padding:3px;gap:2px;border-radius:40px;background:#f1f1f0;width:min(100%,390px)}
+.pickPeople button,.pickKinds button{min-height:44px;padding:0 14px;font-size:.925rem;font-weight:505;gap:6px;border-radius:44px;transition:background .2s,box-shadow .2s,transform .2s,color .2s}
+.pickPeople button{flex:1;min-width:0}
+.pickPeople button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #15151519,inset 0 0 0 .5px #2221;color:#344124;font-weight:630}
+.pickKinds{gap:4px}
+.pickKinds svg{width:18px;height:18px;flex:none}
+.pickKinds button{color:#5c5c59}
+.pickKinds button[aria-pressed=true]{background:#eef0e9;color:#394626;font-weight:600}
+.pickKinds #dislikesPicks[aria-pressed=true]{background:#fbefeb;color:#8b4431}
+.pickKinds button span{font-variant-numeric:tabular-nums;font-size:.8rem;opacity:.77}
+.pickPeople button:active,.pickKinds button:active{transform:scale(.97)}
+@media(hover:hover){.pickSwitches button[aria-pressed=false]:hover{background:#eaeae9}}
+#savedHead + #styleNotes{margin:0 0 22px}
+#styleNotes #styleList{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#styleEditor .styleHelp{font-size:.91rem;line-height:1.45;color:#626262;margin:10px 0}
+#cards .notePreview[hidden]{display:none}
+#cards .notePreview:not([hidden]){border-radius:12px;background:#f4f4f4;text-align:left;color:#272725;display:grid;margin:0 0 6px;line-height:1.45}
+#cards .notePreview .noteLine{-webkit-line-clamp:4;white-space:pre-line}
+@media(max-width:860px){
+ .pickSwitches{flex-direction:column;gap:9px;align-items:stretch}
+ .pickPeople,.pickKinds{width:100%}
+ .pickKinds{justify-content:space-between}
+ .pickKinds button{flex:1 1 auto;gap:5px;padding:0 8px;font-size:clamp(.82rem,3.55vw,.92rem)}
+ #styleNotes #styleList{grid-template-columns:1fr}
+ #savedHead .styleHeading{margin-bottom:14px}
+ #savedHead{padding:6px 0 14px}
+ #styleAdd{font-size:.86rem;gap:6px}
+}
+@media(max-width:415px){.pickKinds button{padding:0 5px}.pickKinds button span{font-size:.75rem}.pickKinds svg{width:16px;height:16px}}
+@media(max-width:369px){.pickKinds svg{display:none}.pickPeople button{font-size:.87rem}#styleAdd svg{display:none}}
+@media(prefers-reduced-motion:reduce){.pickSwitches button:active{transform:none}}
+
+/* Leave cached five-button pages usable as this stylesheet rolls out. */
+#collectionTabs:has([data-view=both]){
+ --unit:calc((100% - 2 * var(--edge) - 4 * var(--tab-gap) - var(--gear-size))/4);
+ grid-template-columns:repeat(4,minmax(0,1fr)) var(--gear-size)
+}
+#collectionTabs:has([data-view=saved][aria-pressed=true]){--slide:calc(100% + var(--tab-gap))}
+#collectionTabs:has([data-view=both][aria-pressed=true]){--slide:calc(300% + 3 * var(--tab-gap))}
+@media(min-width:641px){#collectionTabs:has([data-view=both]){width:min(610px,calc(100% - 28px))}}
+
 
 .staticPiece{min-width:0}.staticPiece .pic{display:block}.staticPiece .name{margin-top:8px}
 .pic img,.focus img{mix-blend-mode:normal}
