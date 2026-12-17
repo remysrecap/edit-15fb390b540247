@@ -26,6 +26,11 @@ const traits=Object.entries(vocab).map(([k,v])=>[k,new RegExp('\\b(?:'+v+')\\b')
 const extract=s=>traits.filter(([,re])=>re.test(s)).map(([k])=>k);
 function signals(p){
  const tags=new Set(extract(words([p.name,p.sub,p.finish,p.wood==='oak'?'oak':''].join(' '))));
+ // Collection names are often colors or places, e.g. Green Oaks in Natural.
+ const finishTraits=extract(words(p.finish));
+ for(const hue of ['ivory','warm','green','blue','gold','red','black','grey','brown','pink','oak','walnut','ash']){
+  if(!finishTraits.includes(hue)&&!(hue==='oak'&&p.wood==='oak'))tags.delete(hue);
+ }
  const label=words(p.baseLabel||p.finish?.split('·')[0]);
  const tone=extract(label);
  const units=Number(String(p.price||0).split('–')[0].replaceAll(',',''));
@@ -120,8 +125,20 @@ export function fingerprints(p){
 export function rank(existing,candidates,predict,day){
  const seen=new Set(existing.flatMap(fingerprints));
  const recent=existing.filter(p=>p.added&&(Date.parse(day)-Date.parse(p.added))<7*86400000);
+ // Anchor budgets in the original, curated range. Recommendations can't
+ // move the ceiling upwards each day. Prefer the same subtype if large enough.
+ const prices=new Map();
+ for(const p of existing.filter(p=>!p.added&&!p.archived&&!p.quote)){
+  const v=Number.parseFloat(String(p.price).replaceAll(',',''));
+  if(!v)continue;
+  for(const k of [p.cat,p.cat+':'+p.sub]){if(!prices.has(k))prices.set(k,[]);prices.get(k).push(v)}
+ }
+ for(const a of prices.values())a.sort((a,b)=>a-b);
  const list=[];
  for(const p of candidates){
+  const similar=prices.get(p.cat+':'+p.sub);
+  const a=similar?.length>=5?similar:prices.get(p.cat);
+  if(a?.length&&p.price>Math.min(a.at(-1)*1.1,a[Math.floor(a.length*.75)]*1.5))continue;
   const keys=fingerprints(p);
   if(keys.some(k=>seen.has(k)))continue;
 
