@@ -1247,6 +1247,10 @@ html[data-bars-hidden] #collectionTabs{pointer-events:none}
  .dislike:has(> .voteBurst.negative) svg{animation:thumbDip .29s both}
 }
 
+/* Retire the manual transfer controls from older page layouts. */
+#profile #profileExport,#savedHead button[data-action="share"],#bottom button[data-action="share"]{display:none}
+#bottom:has([data-action="share"]){justify-content:center}
+
 /* The panel scrolls independently of the animated dialog. Its fixed close and
    voting controls always share the dialog's origin, even after scrolling. */
 @media(max-width:720px){
