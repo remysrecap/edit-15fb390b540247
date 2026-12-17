@@ -77,15 +77,19 @@ for(const arg of args){
  additions.set(name,text);
  html=html.replaceAll('"'+before+'"','"'+name+'"');
 }
-const scripts=ls(html,/<script src="([^"]+)"><\/script>/g);
+const scripts=ls(html,/<script (?:async )?src="([^"]+)"><\/script>/g);
+const critical=ls(html,/<script src="([^"]+)"><\/script>/g);
 const sheets=ls(html,/<link rel="stylesheet" href="([^"]+)">/g);
 assert.equal(scripts.length,html.match(/<script\b/gi)?.length,'Only external classic scripts');
 assert(unique(scripts)&&sheets.length===2&&unique(sheets));
 assert.deepEqual(scripts.slice(-3),['catalog','sync','app'].map(k=>current(html,k)));
-assert(scripts.slice(0,-3).every(n=>/^(article|beds|pieces|rooms|kitchen|finishes)-[a-f0-9]{8,16}\.js$/.test(n)),'Only photo bundles may precede the catalog');
+const boot=scripts[0].startsWith('boot-');
+if(boot)assert.equal(critical[0],scripts[0],'The profile prompt must run first');
+assert.deepEqual(critical.slice(-3),scripts.slice(-3),'Only photos can load asynchronously');
+assert(scripts.slice(boot?1:0,-3).every(n=>/^(article|beds|pieces|rooms|kitchen|finishes)-[a-f0-9]{8,16}\.js$/.test(n)),'Unexpected startup script');
 assert.equal((html.match(/placeholder="\d+ Pieces"/g)||[]).length,1,'Missing or duplicate piece count');
 assert(sheets[0].startsWith('fonts-')&&sheets[1]===current(html,'styles'));
-assert.deepEqual(ls(html,/<link rel="preload" href="([^"]+)" as="script">/g).sort(),[...scripts].sort());
+assert.deepEqual(ls(html,/<link rel="preload" href="([^"]+)" as="script">/g).sort(),[...critical].sort());
 publicText(html);
 assert(html.includes('content="noindex,nofollow,noarchive,noimageindex"'));
 // Inspect only changes since the current live commit. Earlier assets must still
@@ -114,13 +118,18 @@ for(const name of [...sheets,...scripts]){
   assert(sha.startsWith(name.split('=')[1]),'Changed CSS needs a new filename');
   continue;
  }
- const match=name.match(/^(fonts|gallery|article|beds|pieces|rooms|kitchen|finishes|catalog|sync|app)-([a-f0-9]{8,16})\.(css|js)$/);
+ const match=name.match(/^(fonts|gallery|boot|article|beds|pieces|rooms|kitchen|finishes|catalog|sync|app)-([a-f0-9]{8,16})\.(css|js)$/);
  assert(match,'Unexpected asset '+name);
  const [,kind,digest,ext]=match;
  const src=get(name);
  assert(hash(src).startsWith(digest),'Modified or corrupt asset '+name);
  if(ext==='css')continue;
  new Script(src,{filename:name}); // Parse without running site or sync code.
+ if(kind==='boot'){
+  publicText(src);
+  assert(!/\b(?:fetch|XMLHttpRequest|sendBeacon)\b/.test(src),'Startup must not send profile information');
+  continue;
+ }
  if(['app','sync','catalog'].includes(kind))continue;
  const body=src.match(/^Object\.assign\(window\.catalogPhotos \|\|= \{\},(\{.*\})\);\s*$/);
  assert(body,'Expected a data-only photo bundle');
