@@ -1,0 +1,30 @@
+name: Check gallery release
+
+on:
+  push:
+    branches: [board-release]
+    paths:
+      - index.html
+      - _tools/**
+      - PUBLISHING.md
+      - .github/workflows/check-gallery.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Compare with the published gallery
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify public files and stable vote IDs
+        run: |
+          base="$(git rev-parse refs/remotes/origin/main)"
+          git merge-base --is-ancestor "$base" HEAD
+          node _tools/release.mjs check --base="$base"
