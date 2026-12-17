@@ -9,8 +9,8 @@ const shops=new Map([['Article','www.article.com'],['Sundays','www.sundays-compa
 const fields=new Set('id added name finish brand price cat sub sizeLabel url imageUrl wood sleeper'.split(' '));
 export function product(p){
  if(!p||!Object.keys(p).every(k=>fields.has(k))||!shops.has(p.brand))return false;
- if(![p.name,p.finish,p.sub].every(s=>typeof s==='string'&&s.trim()&&s.length<=95&&!/[<>"@{}\u0000-\u001f′″]/.test(s)))return false;
- if(!/^[a-z &-]+$/.test(p.sub)||!/^[DGNCEBRLATPKS]$/.test(p.cat)||p.cat===' '||typeof p.cat!=='string')return false;
+ if(![p.name,p.finish,p.sub].every(s=>typeof s==='string'&&s.trim()&&s.length<=95&&!/[<>"@{}\u0000-\u001f\u2032\u2033]/.test(s)))return false;
+ if(!/^[a-z &-]+$/.test(p.sub)||!/^[DGNCEBRLATPKS]$/.test(p.cat)||typeof p.cat!=='string')return false;
  if(!Number.isFinite(p.price)||p.price<5||p.price>20000)return false;
  if(p.wood&&!['oak','other'].includes(p.wood)||p.sleeper!==undefined&&typeof p.sleeper!=='boolean')return false;
  if((p.sizeLabel!==undefined||p.cat==='G'||p.sleeper||p.sub==='primary beds')&&!['Double','Full','Queen'].includes(p.sizeLabel))return false;
@@ -102,7 +102,7 @@ export async function discover(state,items,aliases,originals){
  const batch=[],done=new Set();
  // Limit each run to three different categories. Try a second store when possible.
  const ids=[];
- for(const letter of 'JMHFIUYOABCDEFGKLNPQRSTVWX')for(let i=0;i<100;i++){
+ for(const letter of new Set('JMHFIUYOABCDEFGKLNPQRSTVWX'))for(let i=0;i<100;i++){
   const id=letter+String(i).padStart(2,'0');
   if(!used.has(id)&&!ids.includes(id))ids.push(id);
  }

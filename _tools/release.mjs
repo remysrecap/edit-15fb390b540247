@@ -95,7 +95,7 @@ assert(html.includes('content="noindex,nofollow,noarchive,noimageindex"'));
 // Inspect only changes since the current live commit. Earlier assets must still
 // be available to clients holding the previous version of the HTML.
 if(base&&cmd==='check'){
- const mutable=new Set(['_tools/discover.mjs','_tools/taste.mjs','_tools/sources.mjs','_tools/request.json','_tools/retail.json','index.html','PUBLISHING.md','_tools/release.mjs','.github/workflows/check-gallery.yml']);
+ const mutable=new Set(['_tools/taste.test.mjs','_tools/discover.mjs','_tools/taste.mjs','_tools/sources.mjs','_tools/request.json','_tools/retail.json','index.html','PUBLISHING.md','_tools/release.mjs','.github/workflows/check-gallery.yml']);
  const assets=new Set([...sheets,...scripts].map(n=>n.split('?')[0]));
  const fields=git('diff','--no-renames','--name-status','-z',base,'--').split('\0');
  const approved=new Set();
@@ -216,6 +216,7 @@ console.log('Checked',count,'visible finishes,',reserved.length,'reserved IDs,',
 
 // The normal checkout validation stays offline. Only a dated sourcing
 // request on the staging branch starts the read-only ranking job.
+await import('./taste.test.mjs');
 const {checkFinds,discover,product}=await import('./discover.mjs');
 const previousFiles=base?new Set(git('ls-tree','-r','--name-only',base).trim().split('\n')):null;
 const previousFile=base?name=>previousFiles.has(name)?git('show',base+':'+name):null:undefined;
