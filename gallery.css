@@ -1177,6 +1177,63 @@ html[data-bars-hidden] #collectionTabs{pointer-events:none}
  #browse,.swipeDock,html[data-bars-hidden] :is(#browse,.swipeDock){transition:none}
 }
 
+/* Keep the three descending strokes on the same center line. */
+#tools #sortTrigger use{display:none}
+#tools #sortTrigger::before,#tools #sortTrigger svg,#tools #sortTrigger::after{
+ grid-area:1/1;align-self:center;justify-self:center;display:block;
+ height:2px;width:11px;border-radius:2px;background:currentColor;pointer-events:none
+}
+#tools #sortTrigger::before{content:"";width:16px;transform:translateY(-6px)}
+#tools #sortTrigger::after{content:"";width:6px;transform:translateY(6px)}
+
+/* The finish buttons themselves form a single glass pill on the image.
+   Keep the same direct controls on pages with the previous trigger markup. */
+#cards .imageControls .paletteButton{display:none}
+#cards .imageControls .paletteTray[hidden]{display:block!important}
+#cards .imageControls .paletteTray{
+ --dot:18px;--slot:34px;--step:0px;--edge-gap:calc(var(--edge) + var(--pad));
+ bottom:var(--edge-gap);right:var(--edge-gap);padding:0 3px;
+ max-width:calc(100% - 2 * var(--edge-gap));animation:none;
+ border-radius:24px;isolation:isolate
+}
+#cards .paletteTray .swatches{align-items:center;justify-content:center}
+#cards .paletteTray :is(.swatch,.moreColors){
+ flex:0 1 var(--slot);width:var(--slot);min-width:0;min-height:40px;height:40px;
+ margin:0;padding:0;display:grid;place-items:center;border-radius:14px;
+ transition:margin-inline-start .23s cubic-bezier(.22,.76,.24,1);
+}
+#cards .paletteTray .swatch+.swatch{margin-inline-start:var(--step)}
+#cards .paletteTray .moreColors{font-size:12px;letter-spacing:-.025em;color:var(--ink)}
+#cards .imageControls .paletteTray .swatch i{
+ width:var(--dot);height:var(--dot);pointer-events:none;outline:none;
+ box-shadow:inset 0 0 0 1px #231e1929,0 0 0 1.5px #fff;
+ transition:transform .17s cubic-bezier(.22,.8,.32,1.15),box-shadow .16s
+}
+#cards .imageControls .paletteTray .swatch[aria-pressed=true] i{
+ box-shadow:inset 0 0 0 1px #231e1929,0 0 0 2px #fff,0 0 0 3.5px #33362d
+}
+#cards .imageControls .paletteTray .swatch:focus-visible i{outline:2px solid #386998;outline-offset:5px}
+@container(max-width:175px){
+ #cards .imageControls .paletteTray{--dot:16px;--slot:31px}
+}
+@media(hover:hover) and (pointer:fine){
+ #cards .imageControls .paletteTray{--slot:32px}
+ #cards .imageControls .paletteTray:not(:hover):not(:focus-within){--step:-21px}
+ #cards .imageControls .paletteTray:not(:hover):not(:focus-within) .swatch[aria-pressed=true] i{
+  box-shadow:inset 0 0 0 1px #231e1929,0 0 0 1.5px #fff
+ }
+ #cards .paletteTray .swatch:nth-child(1){z-index:4}
+ #cards .paletteTray .swatch:nth-child(2){z-index:3}
+ #cards .paletteTray .swatch:nth-child(3){z-index:2}
+ #cards .paletteTray .swatch:nth-child(4){z-index:1}
+ #cards .imageControls .paletteTray .swatch:hover i{transform:scale(1.12)}
+ #cards .paletteTray .moreColors:hover{color:var(--olive);text-decoration:underline;text-underline-offset:3px}
+}
+#cards .imageControls .paletteTray .swatch:active i{transform:scale(.86);transition-duration:.075s}
+@media(prefers-reduced-motion:reduce){
+ #cards .imageControls .paletteTray :is(.swatch,.moreColors,.swatch i){transition:none}
+}
+
 /* The panel scrolls independently of the animated dialog. Its fixed close and
    voting controls always share the dialog's origin, even after scrolling. */
 @media(max-width:720px){
