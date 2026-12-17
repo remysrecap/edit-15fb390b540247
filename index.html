@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-starting>
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -7,10 +7,16 @@
 <meta name="theme-color" content="#ffffff"><meta name="referrer" content="no-referrer">
 <title>The Garden Edit</title>
 <link rel="stylesheet" href="fonts-fa40ea96787e.css">
-<link rel="stylesheet" href="gallery.css?v=b281e36883"><noscript><style>nav,#settings,#browse,#bottom,#heroNote,.room span,footer{display:none!important}#cards{margin:24px 0}</style></noscript>
+<link rel="stylesheet" href="gallery-a2785423f466.css"><noscript><style>nav,#settings,#browse,#bottom,#heroNote,.room span,footer{display:none!important}#cards{margin:24px 0}</style></noscript>
 <noscript><style>#settings{display:none}</style></noscript>
-<link rel="preload" href="article-58350b50.js" as="script"><link rel="preload" href="article-73dbe198.js" as="script"><link rel="preload" href="article-7a2627a3.js" as="script"><link rel="preload" href="article-da26c1ee.js" as="script"><link rel="preload" href="article-f5d91ccb.js" as="script"><link rel="preload" href="beds-7e450ff6.js" as="script"><link rel="preload" href="pieces-046f8636.js" as="script"><link rel="preload" href="pieces-36fbae5b.js" as="script"><link rel="preload" href="pieces-3a4293e3.js" as="script"><link rel="preload" href="pieces-63407845.js" as="script"><link rel="preload" href="pieces-6e40d982.js" as="script"><link rel="preload" href="pieces-7c7e7c70.js" as="script"><link rel="preload" href="pieces-7d482395.js" as="script"><link rel="preload" href="pieces-8dc5b0b7.js" as="script"><link rel="preload" href="pieces-a157df92.js" as="script"><link rel="preload" href="pieces-c5bcd910.js" as="script"><link rel="preload" href="pieces-d8fb65fc.js" as="script"><link rel="preload" href="pieces-e3925f8d.js" as="script"><link rel="preload" href="pieces-e645e233.js" as="script"><link rel="preload" href="pieces-f7f01e42.js" as="script"><link rel="preload" href="pieces-f847a54f.js" as="script"><link rel="preload" href="rooms-43000371.js" as="script"><link rel="preload" href="kitchen-78b508c8.js" as="script"><link rel="preload" href="finishes-b8f55467.js" as="script"><link rel="preload" href="catalog-9fd8608e75da.js" as="script"><link rel="preload" href="sync-38cd930be0ac.js" as="script"><link rel="preload" href="app-49a56079e19a.js" as="script"></head>
+<link rel="preload" href="boot-1b22cb995641.js" as="script"><link rel="preload" href="beds-7e450ff6.js" as="script"><link rel="preload" href="pieces-36fbae5b.js" as="script"><link rel="preload" href="catalog-9fd8608e75da.js" as="script"><link rel="preload" href="sync-38cd930be0ac.js" as="script"><link rel="preload" href="app-9fb50f007386.js" as="script"></head>
 <body>
+<noscript><style>#galleryLoading{display:none!important}html[data-starting] body>main{visibility:visible}</style></noscript>
+<div id="galleryLoading" role="status" aria-live="polite"><div>
+ <div class="loadingCards" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div id="loadingMessage">Loading pieces…</div>
+ <a id="loadRetry" hidden>Try again</a>
+</div></div>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg"><!-- Phosphor Icons
 MIT License
 
@@ -79,7 +85,7 @@ SOFTWARE.
 <symbol id="ph-tree" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></g></symbol>
 <symbol id="ph-wallet" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></g></symbol>
 <symbol id="ph-user" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></g></symbol>
-</defs></svg>
+</defs><symbol id="pairedThumbs" viewBox="0 -960 960 960" stroke="none" fill="currentColor"><path d="M80-400q-33 0-56.5-23.5T0-480v-240q0-12 5-23t13-19l126-126q9-9 20-13.5t22-4.5q26 0 45 20t14 51l-13 75h208q17 0 28.5 11.5T480-720v50q0 6-1 11.5t-3 10.5l-90 212q-7 17-22.5 26.5T330-400H80Zm238-80 82-194v-6H134l24-108-78 76v232h238Zm202 280q-17 0-28.5-11.5T480-240v-50q0-6 1-11.5t3-10.5l90-212q8-17 23-26.5t33-9.5h250q33 0 56.5 23.5T960-480v240q0 12-4.5 22.5T942-198L816-72q-9 9-20 13.5T774-54q-26 0-45-20t-14-51l13-75H520Zm122-280-82 194v6h266l-24 108 78-76v-232H642Zm-562 0v-232 232Zm800 0v232-232Z"/></symbol></svg>
 
 <main class="wrap">
 
@@ -125,11 +131,10 @@ SOFTWARE.
    <button type="button" id="otherPicks" data-person="other" aria-pressed="false">Gabby</button>
    <button type="button" id="bothPicks" data-person="both" aria-pressed="false">Mutual</button>
   </div>
-  <div class="pickKinds" role="group" aria-label="Reactions">
-   <button type="button" id="likesPicks" data-kind="likes" aria-pressed="true"><svg aria-hidden="true"><use href="#thumbUp"/></svg>Likes<span id="likesCount"></span></button>
-   <button type="button" id="dislikesPicks" data-kind="dislikes" aria-pressed="false"><svg aria-hidden="true"><use href="#thumbDown"/></svg>Dislikes<span id="dislikesCount"></span></button>
-   <button type="button" id="commentsPicks" data-kind="comments" aria-pressed="false"><svg aria-hidden="true"><use href="#comment"/></svg>Comments<span id="commentsCount"></span></button>
-  </div>
+  <button id="reactionTrigger" type="button" class="control" aria-haspopup="dialog" aria-expanded="false" aria-controls="picker" title="Show reactions">
+   <span id="reactionIcon" aria-hidden="true"></span><span id="reactionLabel">Likes</span>
+   <span id="reactionCount"></span><svg class="reactionCaret" aria-hidden="true"><use href="#caretDown"/></svg>
+  </button>
  </div>
  <p id="woodAlert" hidden></p>
 </section>
@@ -360,6 +365,15 @@ SOFTWARE.
 <div id="bottom"><button class="under" data-action="up">Back to top</button></div>
 <footer><div><b>About the collection</b><p id="credit"></p></div><div><b>Picking together</b><p id="storage">Votes on each finish, item comments and shared preferences sync across devices. Anyone with this link can read and change votes and feedback. Keep personal details out of your notes.</p></div></footer>
 </main>
+<dialog id="rateMenu" aria-label="Rate or comment">
+ <div id="ratePhoto" aria-hidden="true"></div>
+ <div id="rateFan">
+  <button type="button" id="rateDismiss" aria-label="Close rating" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <button type="button" class="dislike" id="rateDown" title="Dislike" aria-label="Dislike"><svg aria-hidden="true"><use href="#thumbDown"/><use class="activeIcon" href="#thumbDownFill"/></svg></button>
+  <button type="button" class="addNote" id="rateComment" title="Comment" aria-label="Comment"><svg aria-hidden="true"><use href="#comment"/><use class="activeIcon" href="#commentFill"/></svg></button>
+  <button type="button" class="save" id="rateUp" title="Like" aria-label="Like"><svg aria-hidden="true"><use href="#thumbUp"/><use class="activeIcon" href="#thumbUpFill"/></svg></button>
+ </div>
+</dialog>
 <dialog id="picker" aria-labelledby="pickerHeading">
  <div class="pickerBox" id="pickerBox">
   <div class="pickerTop" id="pickerTop">
@@ -401,12 +415,17 @@ SOFTWARE.
     <button type="button" id="swipeInfo" title="Details and feedback" aria-label="Item information and feedback" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#infoIcon"/></svg></button>
     <button type="button" id="swipeYes" title="Like" aria-label="Like"><svg aria-hidden="true"><use href="#check"/></svg></button>
    </div>
+   <button type="button" id="swipeUnsure" aria-keyshortcuts="S" title="Set aside for this round (S)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+    Not sure
+   </button>
    <div id="swipeHint" role="status"></div>
   </div>
   <div id="deckEnd" hidden>
    <svg aria-hidden="true"><use href="#check"/></svg>
-   <h2>You’re caught up</h2>
+   <h2 id="deckEndTitle">You’re caught up</h2>
    <p id="deckRecap"></p>
+   <button type="button" class="primary" id="reviewUnsure" hidden>Review undecided</button>
    <button type="button" class="primary" id="backToGrid">Back to the grid</button>
    <button type="button" class="under" id="reviewSwipe">Review again</button>
   </div>
@@ -418,7 +437,7 @@ SOFTWARE.
 <button id="profileClose" type="button" aria-label="Close settings" class="x" data-action="profile-close" hidden><svg><use href="#close"/></svg></button>
 <div class="eyebrow" id="profileKicker">Garden Edit</div>
 <h2 id="profileTitle">Who’s picking?</h2>
-<p id="profileNote">Choose your name to save favorites. You can switch profiles in Settings.</p>
+<p id="profileNote">Choose your name to save votes and notes on both phones. Anyone with the link can see and edit both profiles.</p>
 <button type="button" id="syncStatus" aria-live="polite" class="syncState" hidden>Connecting…</button><div class="profile-choices">
 <button data-user="Mike"><span aria-hidden="true">M</span>Mike<svg aria-hidden="true"><use href="#check"/></svg></button>
 <button data-user="Gabby"><span aria-hidden="true">G</span>Gabby<svg aria-hidden="true"><use href="#check"/></svg></button>
@@ -426,36 +445,37 @@ SOFTWARE.
 <button type="button" class="control" id="roomsLink" data-action="room" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#floor"/></svg>Room concepts<svg aria-hidden="true"><use href="#caretRight"/></svg></button>
 <button class="under" id="olderPicks" data-action="archive" hidden>Earlier twin ratings</button>
 
-<div id="releaseInfo" style="margin-top:14px;font-size:12px;color:#686966;text-align:center" hidden>Version <span id="buildId">d267edc93172</span> · <a id="refreshBoard" href="./" style="color:inherit">Load latest</a></div>
+<div id="releaseInfo" style="margin-top:14px;font-size:12px;color:#686966;text-align:center" hidden>Version <span id="buildId">7c3d99c4903b</span> · <a id="refreshBoard" href="./" style="color:inherit">Load latest</a></div>
 </dialog>
 <dialog id="modal" aria-labelledby="dialogTitle"><button type="button" aria-label="Close" class="x" data-action="close"><svg><use href="#close"/></svg></button><div id="panel"></div></dialog>
 <div role="status" id="toast" hidden></div>
-<script src="article-58350b50.js"></script>
-<script src="article-73dbe198.js"></script>
-<script src="article-7a2627a3.js"></script>
-<script src="article-da26c1ee.js"></script>
-<script src="article-f5d91ccb.js"></script>
+<script src="boot-1b22cb995641.js"></script>
 <script src="beds-7e450ff6.js"></script>
-<script src="pieces-046f8636.js"></script>
 <script src="pieces-36fbae5b.js"></script>
-<script src="pieces-3a4293e3.js"></script>
-<script src="pieces-63407845.js"></script>
-<script src="pieces-6e40d982.js"></script>
-<script src="pieces-7c7e7c70.js"></script>
-<script src="pieces-7d482395.js"></script>
-<script src="pieces-8dc5b0b7.js"></script>
-<script src="pieces-a157df92.js"></script>
-<script src="pieces-c5bcd910.js"></script>
-<script src="pieces-d8fb65fc.js"></script>
-<script src="pieces-e3925f8d.js"></script>
-<script src="pieces-e645e233.js"></script>
-<script src="pieces-f7f01e42.js"></script>
-<script src="pieces-f847a54f.js"></script>
-<script src="rooms-43000371.js"></script>
-<script src="kitchen-78b508c8.js"></script>
-<script src="finishes-b8f55467.js"></script>
+<script async src="article-58350b50.js"></script>
+<script async src="article-73dbe198.js"></script>
+<script async src="article-7a2627a3.js"></script>
+<script async src="article-da26c1ee.js"></script>
+<script async src="article-f5d91ccb.js"></script>
+<script async src="pieces-046f8636.js"></script>
+<script async src="pieces-3a4293e3.js"></script>
+<script async src="pieces-63407845.js"></script>
+<script async src="pieces-6e40d982.js"></script>
+<script async src="pieces-7c7e7c70.js"></script>
+<script async src="pieces-7d482395.js"></script>
+<script async src="pieces-8dc5b0b7.js"></script>
+<script async src="pieces-a157df92.js"></script>
+<script async src="pieces-c5bcd910.js"></script>
+<script async src="pieces-d8fb65fc.js"></script>
+<script async src="pieces-e3925f8d.js"></script>
+<script async src="pieces-e645e233.js"></script>
+<script async src="pieces-f7f01e42.js"></script>
+<script async src="pieces-f847a54f.js"></script>
+<script async src="rooms-43000371.js"></script>
+<script async src="kitchen-78b508c8.js"></script>
+<script async src="finishes-b8f55467.js"></script>
 <script src="catalog-9fd8608e75da.js"></script>
 <script src="sync-38cd930be0ac.js"></script>
-<script src="app-49a56079e19a.js"></script>
+<script src="app-9fb50f007386.js"></script>
 
 </body></html>
