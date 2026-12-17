@@ -967,16 +967,11 @@ html{scroll-padding-block:calc(var(--toolbar) + 5px) calc(var(--tab-height) + va
 #collectionTabs button[aria-pressed=true]{color:#343f22;font-weight:630}
 #collectionTabs button span{margin-left:6px;min-width:19px;height:19px;padding-inline:4px;font-size:.74rem;line-height:1;background:#3237270e;font-weight:500;font-variant-numeric:tabular-nums}
 #collectionTabs button[aria-pressed=true] span{color:white;background:var(--olive)}
-#collectionTabs #swipeFab{
- width:100%;justify-self:center;color:white;background:linear-gradient(155deg,#545d3c,var(--olive) 75%);
- box-shadow:inset 0 1px 1px #ffffff4d,inset 0 -1px 1px #1c22133b,0 2px 4px #252f1e20;font-weight:555
-}
 #collectionTabs #swipeFab:disabled{opacity:.45;cursor:default;box-shadow:none}
 #collectionTabs button:not(:disabled):active{transform:scale(.94)}
 #collectionTabs button:focus-visible{outline-offset:-2px}
 @media(hover:hover) and (pointer:fine){
  #collectionTabs button:not(:disabled,[aria-pressed=true]):hover{background:#232b1710}
- #collectionTabs #swipeFab:not(:disabled):hover{background:#333c22}
 }
 footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
 #toast{bottom:calc(var(--tab-offset) + var(--tab-height) + 12px);pointer-events:none}
@@ -1078,7 +1073,7 @@ footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
 #profile #profileTitle{margin-top:2px}
 #profile .profile-choices{margin-top:18px}
 /* Give action surfaces a light edge and preserve the selected states. */
-.primary,#modal .details .actions .primary,#collectionTabs #swipeFab,.row button[aria-pressed=true],#swipeYes{
+.primary,#modal .details .actions .primary,.row button[aria-pressed=true],#swipeYes{
  background:var(--green-coat);border-color:transparent;color:white;box-shadow:var(--green-rim);
  -webkit-backdrop-filter:blur(15px) saturate(140%);backdrop-filter:blur(15px) saturate(140%)
 }
@@ -1096,7 +1091,7 @@ footer{padding-bottom:calc(var(--tab-offset) + var(--tab-height) + 30px)}
 @media(hover:hover) and (pointer:fine){
  #tools .searchGroup #pieceTypes #categoryTrigger:hover{background:#ffffff9c}
  #tools :is(.sort,#filterbtn):not([data-active=true]):not([aria-expanded=true]):hover,#tools .searchGroup:has(.search:hover){background:#f9faf7ef;box-shadow:var(--rim)}
- .primary:hover,#modal .details .actions .primary:hover,#collectionTabs #swipeFab:not(:disabled):hover{background:linear-gradient(150deg,#505c3d,#343e26);box-shadow:var(--green-rim)}
+ .primary:hover,#modal .details .actions .primary:hover{background:linear-gradient(150deg,#505c3d,#343e26);box-shadow:var(--green-rim)}
  .control:not([aria-pressed=true]):hover,#modal .x:hover,#profile .profile-choices button:not([aria-pressed=true]):hover{background-color:#d6ddc8}
 }
 @media(max-width:720px){
