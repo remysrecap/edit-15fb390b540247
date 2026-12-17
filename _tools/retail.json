@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Amoeba Side Table",
+    "finish": "White Oak",
+    "brand": "Article",
+    "price": 149,
+    "url": "https://www.article.com/product/29845/amoeba-side-table-white-oak",
+    "imageUrl": "https://cdn-images.article.com/products/SKU22178/2890x1500/image202263.jpg?fit=max&w=320",
+    "cat": "T",
+    "sub": "side tables",
+    "wood": "oak"
+  },
+  {
+    "name": "Oslo Floor Lamp",
+    "finish": "Lichen",
+    "brand": "Article",
+    "price": 229,
+    "url": "https://www.article.com/product/27285/oslo-floor-lamp-lichen",
+    "imageUrl": "https://cdn-images.article.com/products/SKU27285/2890x1500/image202100.jpg?fit=max&w=320",
+    "cat": "L",
+    "sub": "floor lamps"
+  },
+  {
+    "name": "Markham Large Table Lamp",
+    "finish": "Brass",
+    "brand": "Article",
+    "price": 179,
+    "url": "https://www.article.com/product/23603/markham-large-table-lamp-brass",
+    "imageUrl": "https://cdn-images.article.com/products/SKU23603/2890x1500/image121839.jpg?fit=max&w=320",
+    "cat": "L",
+    "sub": "table lamps"
+  },
+  {
+    "name": "Suri Console",
+    "finish": "White Oak",
+    "brand": "Article",
+    "price": 699,
+    "url": "https://www.article.com/product/24861/suri-60-console-white-oak",
+    "imageUrl": "https://cdn-images.article.com/products/SKU24861/2890x1500/image176661.jpg?fit=max&w=320",
+    "cat": "E",
+    "sub": "consoles",
+    "wood": "oak"
+  },
+  {
+    "name": "Cassie Bench",
+    "finish": "Natural Oak and Ivory Chenille",
+    "brand": "Article",
+    "price": 499,
+    "url": "https://www.article.com/product/29723/cassie-56-bench-natural-oak-and-ivory-chenille",
+    "imageUrl": "https://cdn-images.article.com/products/SKU23388/2890x1500/image207301.jpg?fit=max&w=320",
+    "cat": "E",
+    "sub": "benches",
+    "wood": "oak"
+  },
+  {
+    "name": "Nurmi Counter Stool",
+    "finish": "Smoked Oak and Felted Green",
+    "brand": "Article",
+    "price": 249,
+    "url": "https://www.article.com/product/29368/nurmi-counter-stool-smoked-oak-and-felted-green",
+    "imageUrl": "https://cdn-images.article.com/products/SKU29368/2890x1500/image287095.jpg?fit=max&w=320",
+    "cat": "K",
+    "sub": "counter stools",
+    "wood": "other"
+  },
+  {
+    "name": "Jaris Rug",
+    "finish": "Blue Quilt Checks",
+    "brand": "Article",
+    "price": 699,
+    "url": "https://www.article.com/product/25966/jaris-8-x-10-rug-blue-quilt-checks",
+    "imageUrl": "https://cdn-images.article.com/products/SKU25966/2890x1500/image191532.jpg?fit=max&w=320",
+    "cat": "R",
+    "sub": "graphic"
+  },
+  {
+    "name": "Adel Round Coffee Table",
+    "finish": "White Oak",
+    "brand": "Article",
+    "price": 499,
+    "url": "https://www.article.com/product/26861/adel-35-round-coffee-table-white-oak",
+    "imageUrl": "https://cdn-images.article.com/products/SKU26861/2890x1500/image219219.jpg?fit=max&w=320",
+    "cat": "C",
+    "sub": "round",
+    "wood": "oak"
+  }
+]

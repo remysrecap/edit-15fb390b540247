@@ -95,13 +95,13 @@ assert(html.includes('content="noindex,nofollow,noarchive,noimageindex"'));
 // Inspect only changes since the current live commit. Earlier assets must still
 // be available to clients holding the previous version of the HTML.
 if(base&&cmd==='check'){
- const mutable=new Set(['index.html','PUBLISHING.md','_tools/release.mjs','.github/workflows/check-gallery.yml']);
+ const mutable=new Set(['_tools/discover.mjs','_tools/taste.mjs','_tools/sources.mjs','_tools/request.json','_tools/retail.json','index.html','PUBLISHING.md','_tools/release.mjs','.github/workflows/check-gallery.yml']);
  const assets=new Set([...sheets,...scripts].map(n=>n.split('?')[0]));
  const fields=git('diff','--no-renames','--name-status','-z',base,'--').split('\0');
  const approved=new Set();
  for(let i=0;i+1<fields.length;i+=2){
   const op=fields[i],name=fields[i+1];
-  assert(mutable.has(name)?['A','M'].includes(op):op==='A'&&assets.has(name),
+  assert(mutable.has(name)||/^finds\/20\d\d-\d\d\.json$/.test(name)?['A','M'].includes(op):op==='A'&&assets.has(name),
    'Unexpected file, deletion or change to an immutable asset in the release diff');
   assert(fs.lstatSync(path.join(root,name)).isFile(),'Expected regular files');
   approved.add(name);
@@ -213,3 +213,17 @@ if(cmd==='prepare'){
  if(oldHtml!==updated)fs.writeFileSync(path.join(root,'index.html'),updated);
 }else assert.equal(html===updated,true,'Index version or count is stale. Run prepare.');
 console.log('Checked',count,'visible finishes,',reserved.length,'reserved IDs,',images.size,'bundled photos. Build',updated.match(pattern)[0].split('>')[1].split('<')[0]);
+
+// The normal checkout validation stays offline. Only a dated sourcing
+// request on the staging branch starts the read-only ranking job.
+const {checkFinds,discover,product}=await import('./discover.mjs');
+const previousFiles=base?new Set(git('ls-tree','-r','--name-only',base).trim().split('\n')):null;
+const previousFile=base?name=>previousFiles.has(name)?git('show',base+':'+name):null:undefined;
+const pool=read('_tools/retail.json');
+publicText(pool);
+assert(JSON.parse(pool).every(product));
+const state=checkFinds(data.items,reserved,previousFile,publicText);
+console.log('Checked',state.found.length,'additional recommendations');
+if(base&&process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REF==='refs/heads/board-release'&&state.request.phase==='source'){
+ await discover(state,data.items,aliases,originals);
+}
