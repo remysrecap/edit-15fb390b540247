@@ -311,7 +311,7 @@ Copyright 2018 The Roboto Slab Project Authors (https://github.com/googlefonts/r
 
 
 </style>
-<link rel="stylesheet" href="gallery.css"><noscript><style>nav,#settings,#browse,#bottom,#heroNote,.room span,footer{display:none!important}#cards{margin:24px 0}</style></noscript>
+<link rel="stylesheet" href="gallery.css?v=9b00906f83"><noscript><style>nav,#settings,#browse,#bottom,#heroNote,.room span,footer{display:none!important}#cards{margin:24px 0}</style></noscript>
 <noscript><style>#settings{display:none}</style></noscript>
 <link rel="preload" href="article-58350b50.js" as="script"><link rel="preload" href="article-73dbe198.js" as="script"><link rel="preload" href="article-7a2627a3.js" as="script"><link rel="preload" href="article-da26c1ee.js" as="script"><link rel="preload" href="article-f5d91ccb.js" as="script"><link rel="preload" href="beds-7e450ff6.js" as="script"><link rel="preload" href="pieces-046f8636.js" as="script"><link rel="preload" href="pieces-36fbae5b.js" as="script"><link rel="preload" href="pieces-3a4293e3.js" as="script"><link rel="preload" href="pieces-63407845.js" as="script"><link rel="preload" href="pieces-6e40d982.js" as="script"><link rel="preload" href="pieces-7c7e7c70.js" as="script"><link rel="preload" href="pieces-7d482395.js" as="script"><link rel="preload" href="pieces-8dc5b0b7.js" as="script"><link rel="preload" href="pieces-a157df92.js" as="script"><link rel="preload" href="pieces-c5bcd910.js" as="script"><link rel="preload" href="pieces-d8fb65fc.js" as="script"><link rel="preload" href="pieces-e3925f8d.js" as="script"><link rel="preload" href="pieces-e645e233.js" as="script"><link rel="preload" href="pieces-f7f01e42.js" as="script"><link rel="preload" href="pieces-f847a54f.js" as="script"><link rel="preload" href="rooms-43000371.js" as="script"><link rel="preload" href="rooms-d2ebd66e.js" as="script"></head>
 <body>
@@ -1036,20 +1036,53 @@ document.addEventListener('keydown',e=>{
  }
 });
 
-// Safari versions without CSS scroll timelines should also start with clear photos.
-if(window.CSS && !window.CSS.supports('(animation-timeline:scroll(root block)) and (animation-range:0px 24px)')){
- const toolbar=el('browse');
- let previous=-1;
- const fadeOnScroll=()=>{
-  const progress=Math.min(1,Math.max(0,window.scrollY / 24));
-  if(progress===previous)return;
-  toolbar.style.setProperty('--toolbar-alpha',String(progress));
-  previous=progress;
- };
- window.addEventListener('scroll',fadeOnScroll,{passive:true});
- window.addEventListener('pageshow',fadeOnScroll);
- fadeOnScroll();
-}
+// Direction is measured on the document only. Scrolling within details,
+// swatches or a filter sheet must not move the controls on the gallery.
+(()=>{
+ const page=document.documentElement;
+ if(!page||!window.addEventListener)return;
+ const toolbar=el('browse'), tabs=el('collectionTabs');
+ const manualMask=!window.CSS?.supports?.('(animation-timeline:scroll(root block)) and (animation-range:0px 24px)');
+ let hidden=false,extreme=0,targetAlpha=-1;
+ const position=()=>Math.max(0,Math.min(window.scrollY,page.scrollHeight-page.clientHeight));
+ function updateMask(y){
+  if(!manualMask)return;
+  const alpha=Math.min(1,y/24);
+  if(alpha!==targetAlpha){
+   toolbar.style.setProperty('--toolbar-alpha',alpha);
+   targetAlpha=alpha;
+  }
+ }
+ function setHidden(next,y){
+  extreme=y;
+  if(hidden===next)return;
+  hidden=next;
+  page.toggleAttribute('data-bars-hidden',hidden);
+ }
+ function showBars(){
+  const y=position();
+  updateMask(y);
+  setHidden(false,y);
+ }
+ function onScroll(){
+  const y=position();
+  updateMask(y);
+  if(y<=10||document.activeElement===el('searchBox'))return setHidden(false,y);
+  if(document.querySelector('dialog[open]')){extreme=y;return}
+  if(hidden){
+   extreme=Math.max(extreme,y);
+   if(extreme-y>=8)setHidden(false,y);
+  }else{
+   extreme=Math.min(extreme,y);
+   if(y>=68&&y-extreme>=36)setHidden(true,y);
+  }
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('pageshow',showBars);
+ window.addEventListener('orientationchange',showBars);
+ for(const node of [toolbar,tabs])node.addEventListener('focusin',showBars);
+ showBars();
+})();
 
 // The anchor stays in the document flow while the controls stick to the header.
 function firstResult(force=false){
