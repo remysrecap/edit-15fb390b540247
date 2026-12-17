@@ -43,6 +43,10 @@ const encode=data=>'const library = '+JSON.stringify({...data,items:undefined}).
 const oldHtml=read('index.html');
 let html=oldHtml;
 let prev=get(current(oldHtml,'catalog'));
+let prevApp=get(current(oldHtml,'app'));
+let prevSync=get(current(oldHtml,'sync'));
+let base;
+const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'});
 const used=new Set();
 for(const arg of args){
  const pair=arg.match(/^--(base|app|styles|catalog|sync|index)=(.+)$/);
@@ -51,8 +55,13 @@ for(const arg of args){
  assert(!used.has(key),'Repeated argument');used.add(key);
  if(key==='base'){
   assert.match(file,/^[a-f0-9]{7,40}$/);
-  const fromGit=name=>execFileSync('git',['show',file+':'+name],{cwd:root,encoding:'utf8'});
-  prev=fromGit(current(fromGit('index.html'),'catalog'));
+  base=git('rev-parse','--verify',file+'^{commit}').trim();
+  git('merge-base','--is-ancestor',base,'HEAD');
+  const fromGit=name=>git('show',base+':'+name);
+  const published=fromGit('index.html');
+  prev=fromGit(current(published,'catalog'));
+  prevApp=fromGit(current(published,'app'));
+  prevSync=fromGit(current(published,'sync'));
   continue;
  }
  assert.equal(cmd,'prepare');
@@ -73,10 +82,30 @@ const sheets=ls(html,/<link rel="stylesheet" href="([^"]+)">/g);
 assert.equal(scripts.length,html.match(/<script\b/gi)?.length,'Only external classic scripts');
 assert(unique(scripts)&&sheets.length===2&&unique(sheets));
 assert.deepEqual(scripts.slice(-3),['catalog','sync','app'].map(k=>current(html,k)));
+assert(scripts.slice(0,-3).every(n=>/^(article|beds|pieces|rooms|kitchen|finishes)-[a-f0-9]{8,16}\.js$/.test(n)),'Only photo bundles may precede the catalog');
+assert.equal((html.match(/placeholder="\d+ Pieces"/g)||[]).length,1,'Missing or duplicate piece count');
 assert(sheets[0].startsWith('fonts-')&&sheets[1]===current(html,'styles'));
 assert.deepEqual(ls(html,/<link rel="preload" href="([^"]+)" as="script">/g).sort(),[...scripts].sort());
 publicText(html);
 assert(html.includes('content="noindex,nofollow,noarchive,noimageindex"'));
+// Inspect only changes since the current live commit. Earlier assets must still
+// be available to clients holding the previous version of the HTML.
+if(base&&cmd==='check'){
+ const mutable=new Set(['index.html','PUBLISHING.md','_tools/release.mjs','.github/workflows/check-gallery.yml']);
+ const assets=new Set([...sheets,...scripts].map(n=>n.split('?')[0]));
+ const fields=git('diff','--no-renames','--name-status','-z',base,'--').split('\0');
+ const approved=new Set();
+ for(let i=0;i+1<fields.length;i+=2){
+  const op=fields[i],name=fields[i+1];
+  assert(mutable.has(name)?['A','M'].includes(op):op==='A'&&assets.has(name),
+   'Unexpected file, deletion or change to an immutable asset in the release diff');
+  assert(fs.lstatSync(path.join(root,name)).isFile(),'Expected regular files');
+  approved.add(name);
+ }
+ const touched=git('log','--format=','--name-only','--no-renames','-z',base+'..HEAD','--').split('\0').filter(Boolean);
+ assert(touched.every(name=>approved.has(name)),'Review files changed and then removed or reverted in staging history');
+ console.log('Compared with',base.slice(0,12),'—',approved.size,'changed files');
+}
 const images=new Set();
 for(const name of [...sheets,...scripts]){
  if(/^gallery\.css\?v=[a-f0-9]{10}$/.test(name)){
@@ -112,9 +141,25 @@ for(const c of data.cats)assert(c.desc===''&&Object.keys(c).length===3&&/^[A-Z]$
 const ids=new Map(data.items.map(p=>[p.id,p]));
 assert.equal(ids.size,data.items.length,'Duplicate product ID');
 const sync=get(current(html,'sync'));
-const legacy=sync.match(/^const finishMap=(\{.*\}),originalIds=(\{.*\});$/m);
-assert(legacy,'Missing legacy ID tables');
-const aliases=JSON.parse(legacy[1]),originals=JSON.parse(legacy[2]);
+function legacyIds(script){
+ const match=script.match(/^const finishMap=(\{.*\}),originalIds=(\{.*\});$/m);
+ assert(match,'Missing legacy ID tables');
+ return [JSON.parse(match[1]),JSON.parse(match[2])];
+}
+const [aliases,originals]=legacyIds(sync);
+// A unique ID can still point to the wrong vote. Freeze the complete legacy
+// translation. Future colors use new direct IDs and need no legacy entries.
+assert.deepEqual([aliases,originals],legacyIds(prevSync),'Existing finish mappings changed');
+const app=get(current(html,'app'));
+function stableKeys(source){
+ const rows=ls(source,/^\s*const ((?:storeKey|finishCache|profileKey|deviceNotesKey|stateKey|endpoint)\s*=.*?);/gm);
+ return rows.map(line=>line.trim()).sort();
+}
+const keys=stableKeys(app+'\n'+sync);
+assert.equal(keys.length,6,'Review changes to device storage and synchronization');
+assert.deepEqual(keys,stableKeys(prevApp+'\n'+prevSync),'Existing device storage or sync configuration changed');
+publicText(sync);
+publicText(app);
 assert.deepEqual(Object.keys(aliases).sort(),Object.keys(originals).sort());
 const reserved=Object.values(originals);
 assert(unique(reserved)&&reserved.every(k=>/^[A-Y]\d\d$/.test(k)&&!ids.has(k)),'Reserved ID collision');
