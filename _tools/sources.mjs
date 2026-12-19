@@ -7,7 +7,7 @@ const shops = [
   ['lamps','wall-sconce-fixtures','ceiling-lighting','all-lighting'],
   ['throw-blankets-pillows','rugs','all-furniture','mirrors','wall-hardware']],
  ['www.mcgeeandco.com','McGee & Co.',
-  ['table-lamps','floor-lamps','pendants','end-side-tables'],
+  ['table-lamps','floor-lamps','pendants','end-side-tables','flush-mounts'],
   ['nightstands','benches','bar-counter-stools','coffee-tables']],
  ['www.luluandgeorgia.com','Lulu and Georgia',
   ['coffee-tables','benches','nightstands','side-tables'],
