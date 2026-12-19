@@ -5,7 +5,7 @@ const words=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u
 const vocab={
  ivory:'white|ivory|cream|chalk|snow|alabaster|milk|bone|op[ae]l|pearl',
  warm:'beige|latte|natural|flax|oatmeal|oat|wheat|linen|sand|almond|tan|taupe|buff|camel|cashew',
- green:'green|olive|sage|moss|forest|aloe|pine|eucalyptus|clover|laurel|fern|thyme',
+ green:'green|chive|olive|sage|moss|forest|aloe|pine|eucalyptus|clover|laurel|fern|thyme',
  blue:'blue|navy|cobalt|indigo|denim|aqua|teal|sky|marine',
  gold:'gold|brass|bronze|honey|ochre|yellow|mustard|amber',
  red:'red|persimmon|burgundy|rust|terra ?cotta|clay|orange|wine|plum|cherry|oxblood|spice',
@@ -55,7 +55,9 @@ export function learn(items,rows,aliases={},originals={}){
    if(sign)for(const k of extract(s))lift('trait:'+k,sign*strength);
   }
  }
+ const remaining=[];
  for(const who of people){
+  let pending=0;
   const old=new Map();
   for(const [base,options] of Object.entries(aliases)){
    const prefix=who+':'+base+':',color=data.get(prefix+'color');
@@ -71,10 +73,12 @@ export function learn(items,rows,aliases={},originals={}){
    const vote=data.get(prefix+'vote')??(prev?.votes.size===1?[...prev.votes][0]:'0');
    const sign=vote==='1'?1:vote==='-1'?-1:0;
    const note=data.get(prefix+'note')??[...(prev?.comments||[])].join('. ');
+   if(!p.archived&&!sign&&!note.trim())pending++;
    if(note)hint(note,sign,.45);
    if(!labels.has(p.id))labels.set(p.id,[]);
    labels.get(p.id).push(sign);
   }
+  remaining.push(pending);
   for(let i=0;i<100;i++){
    const raw=data.get(who+':Z'+String(i).padStart(2,'0')+':note');
    if(!raw)continue;
@@ -109,10 +113,13 @@ export function learn(items,rows,aliases={},originals={}){
   const [y,n]=acc.get(k)||[0,0];
   return (y-.75*baseline*n)/(n+5)+1.35*Math.tanh((preferences.get(k)||0)/1.9);
  };
- return function predict(p){
+ function predict(p){
   const inputs=signals(p);
   return inputs.reduce((s,[k,w])=>s+w*effect(k),0)/Math.sqrt(inputs.reduce((s,[,w])=>s+w*w,0));
- };
+ }
+ // Keep per-profile totals private. Only the batch limit leaves this function.
+ predict.limit=Math.min(...remaining)<25?50:3;
+ return predict;
 }
 export function fingerprints(p){
  const url=new URL(p.url),slug=url.pathname.replace(/^.*\/products\//,'/products/').replace(/\/$/,'').toLowerCase();

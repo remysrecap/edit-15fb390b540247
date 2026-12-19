@@ -102,18 +102,22 @@ async function readProducts(host,path){
  if(!Array.isArray(products))throw Error('No catalog');
  return products.slice(0,80);
 }
-export async function sourceProducts(day){
+export async function sourceProducts(day,bulk=false){
  const index=Date.parse(day+'T00:00:00Z')/86400000;
  if(!Number.isInteger(index))throw Error('Invalid discovery day');
  const batches=await Promise.all(shops.map(async ([host,brand,...groups],i)=>{
   const products=[];
-  for(const group of groups){
-   const path='/collections/'+group[(index+i)%group.length];
-   const entries=await readProducts(host,path).catch(()=>[]);
-   for(const p of entries){
-    try{for(const item of choices(p,host,brand))products.push(item)}catch{/* skip malformed entries */}
+  const paths=bulk?groups.flat():groups.map(group=>group[(index+i)%group.length]);
+  async function next(){
+   while(paths.length){
+    const path='/collections/'+paths.shift();
+    const entries=await readProducts(host,path).catch(()=>[]);
+    for(const p of entries){
+     try{for(const item of choices(p,host,brand))products.push(item)}catch{/* skip malformed entries */}
+    }
    }
   }
+  await Promise.all(Array.from({length:bulk?2:1},next));
   return products;
  }));
  return [...new Map(batches.flat().map(p=>[p.url,p])).values()];

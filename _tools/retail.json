@@ -83,5 +83,85 @@
     "cat": "C",
     "sub": "round",
     "wood": "oak"
+  },
+  {
+    "name": "Dara Ribbed Glass Floor Lamp",
+    "finish": "Green",
+    "brand": "Urban Outfitters",
+    "price": 189,
+    "url": "https://www.urbanoutfitters.com/shop/dara-ribbed-glass-floor-lamp?color=030",
+    "imageUrl": "https://images.urbndata.com/is/image/UrbanOutfitters/111421947_030_b?$xlarge$=&fit=constrain&qlt=80&wid=640",
+    "cat": "L",
+    "sub": "floor lamps"
+  },
+  {
+    "name": "Sylvie Squiggle Wood Storage Nightstand",
+    "finish": "Sage",
+    "brand": "Urban Outfitters",
+    "price": 169,
+    "url": "https://www.urbanoutfitters.com/shop/sylvie-squiggle-wood-storage-nightstand?color=237",
+    "imageUrl": "https://images.urbndata.com/is/image/UrbanOutfitters/100364793_237_b?$xlarge$=&fit=constrain&qlt=80&wid=640",
+    "cat": "D",
+    "sub": "nightstands"
+  },
+  {
+    "name": "Jane Round Upholstered Storage Nightstand",
+    "finish": "Green velvet",
+    "brand": "Urban Outfitters",
+    "price": 319,
+    "url": "https://www.urbanoutfitters.com/shop/jane-round-upholstered-storage-nightstand?color=030",
+    "imageUrl": "https://images.urbndata.com/is/image/UrbanOutfitters/101485019_030_b?$xlarge$=&fit=constrain&qlt=80&wid=640",
+    "cat": "D",
+    "sub": "nightstands"
+  },
+  {
+    "name": "Analise Table Lamp",
+    "finish": "Olive",
+    "brand": "Urban Outfitters",
+    "price": 299.5,
+    "url": "https://www.urbanoutfitters.com/shop/analise-table-lamp?color=031",
+    "imageUrl": "https://images.urbndata.com/is/image/UrbanOutfitters/78579604_031_b?$xlarge$=&fit=constrain&qlt=80&wid=640",
+    "cat": "L",
+    "sub": "table lamps"
+  },
+  {
+    "name": "Silas Wood Storage Nightstand",
+    "finish": "Espresso",
+    "brand": "Urban Outfitters",
+    "price": 89,
+    "url": "https://www.urbanoutfitters.com/shop/silas-wood-storage-nightstand?color=020",
+    "imageUrl": "https://images.urbndata.com/is/image/UrbanOutfitters/100355270_020_b?$xlarge$=&fit=constrain&qlt=80&wid=640",
+    "cat": "D",
+    "sub": "nightstands"
+  },
+  {
+    "name": "Evelyn Rattan Coffee Table",
+    "finish": "Natural",
+    "brand": "Urban Outfitters",
+    "price": 449,
+    "url": "https://www.urbanoutfitters.com/shop/evelyn-rattan-coffee-table?color=111",
+    "imageUrl": "https://images.urbndata.com/is/image/UrbanOutfitters/100365618_111_b?$xlarge$=&fit=constrain&qlt=80&wid=640",
+    "cat": "C",
+    "sub": "coffee tables"
+  },
+  {
+    "name": "Benji Wood Storage Nightstand",
+    "finish": "Honey",
+    "brand": "Urban Outfitters",
+    "price": 229,
+    "url": "https://www.urbanoutfitters.com/shop/benji-wood-storage-nightstand?color=025",
+    "imageUrl": "https://images.urbndata.com/is/image/UrbanOutfitters/100365766_025_b?$xlarge$=&fit=constrain&qlt=80&wid=640",
+    "cat": "D",
+    "sub": "nightstands"
+  },
+  {
+    "name": "Maxine Woven Sea Grass Counter Stool",
+    "finish": "White",
+    "price": 159,
+    "brand": "Urban Outfitters",
+    "url": "https://www.urbanoutfitters.com/shop/maxine-woven-sea-grass-counter-stool?color=010",
+    "imageUrl": "https://images.urbndata.com/is/image/UrbanOutfitters/100389147_010_b?$xlarge$=&fit=constrain&qlt=80&wid=640",
+    "cat": "K",
+    "sub": "counter stools"
   }
 ]

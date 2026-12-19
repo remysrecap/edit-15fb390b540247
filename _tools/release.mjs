@@ -180,7 +180,7 @@ for(const old of unwrap(prev).items){
  assert(p,'Archive removed products instead of dropping their IDs');
  for(const key of ['brand','name','finish','family','sku'])assert.equal(p[key],old[key],'Review identity change on '+old.id);
 }
-const hosts=new Set('images.thdstatic.com content.cylindo.com images.hermanmiller.group schoolhouse.com www.hvlgroup.com assets.weimgs.com www.sundays-company.com www.gotain.com store.moma.org cdn-images.article.com www.cozey.com loomdecor.com assets.rjimgs.com www.rejuvenation.com www.dwr.com cdnbf.hvlgroup.com www.homedepot.com theyamazakihome.com www.luonto.com www.modernfurnishings.com www.vertigohome.us everhem.com pepper-home.com www.westelm.co.uk www.hunterdouglas.com www.westelm.com www.mcgeeandco.com www.article.com'.split(' '));
+const hosts=new Set('images.thdstatic.com content.cylindo.com images.hermanmiller.group schoolhouse.com www.hvlgroup.com assets.weimgs.com www.sundays-company.com www.gotain.com store.moma.org cdn-images.article.com www.cozey.com loomdecor.com assets.rjimgs.com www.rejuvenation.com www.dwr.com cdnbf.hvlgroup.com www.homedepot.com theyamazakihome.com www.luonto.com www.modernfurnishings.com www.vertigohome.us everhem.com pepper-home.com www.westelm.co.uk www.hunterdouglas.com www.westelm.com www.mcgeeandco.com www.urbanoutfitters.com www.article.com'.split(' '));
 for(const p of data.items){
  assert(/^[A-Y]\d\d$/.test(p.id)&&cats.has(p.cat)&&p.name&&p.brand&&p.finish&&p.url,'Incomplete product '+p.id);
  assert(Object.keys(p).every(k=>fields.has(k)),'Unexpected field on '+p.id);

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 const directory=new URL('../finds/',import.meta.url);
 const load=path=>JSON.parse(fs.readFileSync(new URL(path,import.meta.url),'utf8'));
-const shops=new Map([['Article','www.article.com'],['Sundays','www.sundays-company.com'],['Schoolhouse','schoolhouse.com'],['McGee & Co.','www.mcgeeandco.com'],['Lulu and Georgia','www.luluandgeorgia.com']]);
+const shops=new Map([['Article','www.article.com'],['Urban Outfitters','www.urbanoutfitters.com'],['Sundays','www.sundays-company.com'],['Schoolhouse','schoolhouse.com'],['McGee & Co.','www.mcgeeandco.com'],['Lulu and Georgia','www.luluandgeorgia.com']]);
 const fields=new Set('id added name finish brand price cat sub sizeLabel url imageUrl wood sleeper'.split(' '));
 export function product(p){
  if(!p||!Object.keys(p).every(k=>fields.has(k))||!shops.has(p.brand))return false;
@@ -20,6 +20,11 @@ export function product(p){
   const u=new URL(p.url),img=new URL(p.imageUrl),host=shops.get(p.brand);
   if([u,img].some(a=>a.username||a.password||a.port||a.hash))return false;
   if(u.hostname!==host)return false;
+  if(p.brand==='Urban Outfitters'){
+   const code=/^\?color=(\d{3})$/.exec(u.search)?.[1];
+   const pic=/^\/is\/image\/UrbanOutfitters\/\d{7,10}_(\d{3})_b$/.exec(img.pathname);
+   return /^\/shop\/[a-z0-9-]+$/.test(u.pathname)&&!!code&&img.hostname==='images.urbndata.com'&&pic?.[1]===code&&img.search==='?$xlarge$=&fit=constrain&qlt=80&wid=640';
+  }
   if(p.brand==='Article')return /^\/product\/\d+\/[a-z0-9-]+$/.test(u.pathname)&&!u.search&&img.hostname==='cdn-images.article.com'&&/^\/products\/SKU\d+\//.test(img.pathname)&&/^\?fit=max&w=\d+$/.test(img.search);
   return /^\/products\/[a-z0-9-]+$/.test(u.pathname)&&/^\?variant=\d+$/.test(u.search)&&
    (img.hostname==='cdn.shopify.com'&&img.pathname.startsWith('/s/files/')||img.hostname===host&&img.pathname.startsWith('/cdn/shop/'))&&/^\?(v=\d+&)?width=900$/.test(img.search);
@@ -31,14 +36,16 @@ export function checkFinds(items,reserved,old,publicText){
  const found=[],used=new Set([...items.map(p=>p.id),...reserved]),seen=new Set(items.flatMap(fingerprints));
  const request=load('request.json');
  assert(checkDay(request.day)&&['source','publish'].includes(request.phase));
- assert.deepEqual(Object.keys(request).sort(),request.phase==='source'?['day','phase']:['day','digest','phase']);
+ const offset=request.offset??0;
+ if(Object.hasOwn(request,'offset'))assert(Number.isInteger(offset)&&offset>=1&&offset<=3);
+ assert.deepEqual(Object.keys(request).filter(k=>k!=='offset').sort(),request.phase==='source'?['day','phase']:['day','digest','phase']);
  const additions=[];
  const months=fs.existsSync(directory)?fs.readdirSync(directory).sort():[];
  for(const file of months){
   assert(/^20\d\d-(?:0[1-9]|1[012])\.json$/.test(file));
   const rows=load('../finds/'+file);
   publicText(JSON.stringify(rows));
-  assert(Array.isArray(rows)&&rows.length<=93);
+  assert(Array.isArray(rows)&&rows.length<=1553);
   const prev=old?.('finds/'+file);
   if(old){
    const prior=prev?JSON.parse(prev):[];
@@ -55,13 +62,21 @@ export function checkFinds(items,reserved,old,publicText){
   }
  }
  const today=found.filter(p=>p.added===request.day);
- if(request.phase==='publish')assert(today.length<=3&&digest(today)===request.digest,'Expected the checked ranking for this day');
+ if(request.phase==='publish')assert(today.length>=offset&&today.length<=offset+50&&digest(today.slice(offset))===request.digest,'Expected the checked ranking for this day');
  if(old){
   if(additions.length)assert(request.phase==='publish'&&digest(additions)===request.digest,'Unexpected batch');
   const earlier=old('_tools/request.json');
-  if(earlier&&request.phase==='source')assert(request.day>JSON.parse(earlier).day,'Day already processed');
+  if(earlier){
+   const previous=JSON.parse(earlier);
+   if(offset&&JSON.stringify(previous)!==JSON.stringify(request)){
+    assert(previous.phase==='publish'&&previous.day===request.day&&!previous.offset);
+    assert.equal(today.length-additions.length,offset);
+    assert.equal(digest(today.slice(0,offset)),previous.digest,'Keep the original batch intact');
+   }else if(request.phase==='source')assert(request.day>previous.day,'Day already processed');
+   if(additions.length)assert(additions.every(p=>p.added===request.day));
+  }
  }
- if(request.phase==='source')assert(!today.length);
+ if(request.phase==='source')assert.equal(today.length,offset);
  return {request,found,used};
 }
 async function verify(url,image){
@@ -77,6 +92,10 @@ async function verify(url,image){
    return !!part.value?.length;
   }
   const html=await r.text();
+  if(new URL(url).hostname==='www.urbanoutfitters.com'){
+   const visible=html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ');
+   if(!/add to (cart|bag)/i.test(visible)||/no longer available|out of stock|sold out/i.test(visible))return false;
+  }
   return html.length>1000&&!/<title[^>]*>[^<]*(?:page not found|access denied|just a moment|404 error)/i.test(html);
  }catch{return false}
 }
@@ -91,37 +110,60 @@ async function currentBoard(){
  }
  throw Error('Shared feedback unavailable. Skip this run.');
 }
+// Discount repeated categories and brands while preserving rank within each pair.
+// Verification is bounded. Slow responses cannot reorder the selected cards.
+export async function selectBatch(ranked,limit,isValid){
+ assert(limit===3||limit===50);
+ const pool=ranked.map((p,index)=>({p,index})),selected=[],seen=new Set();
+ const cats=new Map(),brands=new Map(),start=Date.now();
+ const inc=(m,k)=>m.set(k,(m.get(k)||0)+1);
+ const bulk=limit===50;
+ let attempts=0;
+ while(selected.length<limit&&pool.length&&attempts<(bulk?160:20)&&Date.now()-start<(bulk?160000:95000)){
+  const pending=[],c=new Map(cats),b=new Map(brands);
+  while(pending.length<Math.min(bulk?5:1,limit-selected.length)){
+   let choice=-1,best=Infinity;
+   for(let i=0;i<pool.length;i++){
+    const {p,index}=pool[i],category=c.get(p.cat)||0,brand=b.get(p.brand)||0;
+    if(seen.has(p.url)||(!bulk&&category))continue;
+    const cost=index+category*18+brand*(bulk?8:5);
+    if(cost<best){choice=i;best=cost}
+   }
+   if(choice<0)break;
+   const {p}=pool.splice(choice,1)[0];
+   pending.push(p);seen.add(p.url);inc(c,p.cat);inc(b,p.brand);
+  }
+  if(!pending.length)break;
+  attempts+=pending.length;
+  const valid=await Promise.all(pending.map(async p=>{try{return await isValid(p)}catch{return false}}));
+  pending.forEach((p,i)=>{if(valid[i]){selected.push(p);inc(cats,p.cat);inc(brands,p.brand)}});
+ }
+ return selected;
+}
 export async function discover(state,items,aliases,originals){
- const {request:{day},found,used}=state;
- const [rows,products]=await Promise.all([currentBoard(),sourceProducts(day)]);
+ const {request:{day,offset},found,used}=state;
+ const rows=await currentBoard();
  const all=[...items,...found],predict=learn(all,rows,aliases,originals);
+ const limit=offset?50:predict.limit;
+ const products=await sourceProducts(day,limit===50);
  const inventory=[...products,...load('retail.json')].filter(product);
  console.log('Candidate pool',inventory.length,'from',Array.from(new Set(inventory.map(p=>p.brand))).join(', '));
  if(!inventory.length)throw Error('Retail catalogs unavailable');
  const ranked=rank(all,inventory,predict,day);
- const batch=[],done=new Set();
- // Limit each run to three different categories. Try a second store when possible.
+ // Keep every historic ID and all family aliases reserved across future releases.
  const ids=[];
  for(const letter of new Set('JMHFIUYOABCDEFGKLNPQRSTVWX'))for(let i=0;i<100;i++){
   const id=letter+String(i).padStart(2,'0');
-  if(!used.has(id)&&!ids.includes(id))ids.push(id);
+  if(!used.has(id))ids.push(id);
  }
- if(ids.length<3)throw Error('Expand the ID space before proceeding');
- let attempts=0;
- const start=Date.now();
- for(const round of [1,2,3]){
-  for(const p of ranked){
-   if(batch.length>=3||attempts>=20||Date.now()-start>95000)break;
-   if(done.has(p.url)||batch.some(q=>q.cat===p.cat)||batch.filter(q=>q.brand===p.brand).length>=round)continue;
-   done.add(p.url);attempts++;
-   const photo=p.brand==='Article'?p.imageUrl.replace('w=320','w=850'):p.imageUrl;
-   const [pageOK,imageOK]=await Promise.all([verify(p.url,false),verify(photo,true)]);
-   if(!pageOK||!imageOK)continue;
-   batch.push({...p,id:ids[batch.length],added:day,imageUrl:photo});
-  }
- }
- if(attempts&&!batch.length)throw Error('No reachable recommended products');
- // A single public, data-only result. Never print inputs from the board, raw
- // responses, profile statistics or scores. Only products may leave this job.
+ if(!ids.length)throw Error('Expand the ID space before proceeding');
+ const photo=p=>p.brand==='Article'?p.imageUrl.replace('w=320','w=850'):p.imageUrl;
+ const selected=await selectBatch(ranked,limit,async p=>{
+  const [pageOK,imageOK]=await Promise.all([verify(p.url,false),verify(photo(p),true)]);
+  return pageOK&&imageOK;
+ });
+ if(ranked.length&&!selected.length)throw Error('No reachable recommended products');
+ const batch=selected.slice(0,ids.length).map((p,i)=>({...p,id:ids[i],added:day,imageUrl:photo(p)}));
+ // Only public product fields leave the job. Never log feedback, profiles or scores.
  console.log('GALLERY_BATCH '+JSON.stringify({day,digest:digest(batch),products:batch}));
 }
