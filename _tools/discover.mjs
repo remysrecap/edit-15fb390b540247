@@ -114,29 +114,36 @@ async function currentBoard(){
 // Verification is bounded. Slow responses cannot reorder the selected cards.
 export async function selectBatch(ranked,limit,isValid){
  assert(limit===3||limit===50);
- const pool=ranked.map((p,index)=>({p,index})),selected=[],seen=new Set();
+ const series=p=>p.brand+'|'+p.cat+'|'+p.name.toLowerCase()
+  .replace(/\s+\d+\s*[- ]piece\b.*$/i,'').replace(/\s+(?:modular\s+)?sectional\b.*$/i,'')
+  .split(',')[0].trim();
+ const pool=ranked.map((p,index)=>({p,index,key:series(p)})),selected=[],seen=new Set();
+ const models=new Set(),types=new Map(),tones=new Map();
+ const tone=p=>p.finish.split('·')[0].trim().toLowerCase();
  const cats=new Map(),brands=new Map(),start=Date.now();
  const inc=(m,k)=>m.set(k,(m.get(k)||0)+1);
  const bulk=limit===50;
  let attempts=0;
  while(selected.length<limit&&pool.length&&attempts<(bulk?160:20)&&Date.now()-start<(bulk?160000:95000)){
   const pending=[],c=new Map(cats),b=new Map(brands);
+  const picked=new Set(models),t=new Map(types),colors=new Map(tones);
   while(pending.length<Math.min(bulk?5:1,limit-selected.length)){
    let choice=-1,best=Infinity;
    for(let i=0;i<pool.length;i++){
-    const {p,index}=pool[i],category=c.get(p.cat)||0,brand=b.get(p.brand)||0;
-    if(seen.has(p.url)||(!bulk&&category))continue;
-    const cost=index+category*18+brand*(bulk?8:5);
+    const {p,index,key}=pool[i],category=c.get(p.cat)||0,brand=b.get(p.brand)||0;
+    if(picked.has(key)||seen.has(p.url)||(!bulk&&category))continue;
+    const cost=index+brand*(bulk?12:5)+(bulk?category*21+(t.get(p.sub)||0)*12+(colors.get(tone(p))||0)*7:0);
     if(cost<best){choice=i;best=cost}
    }
    if(choice<0)break;
-   const {p}=pool.splice(choice,1)[0];
+   const {p,key}=pool.splice(choice,1)[0];
+   picked.add(key);inc(t,p.sub);inc(colors,tone(p));
    pending.push(p);seen.add(p.url);inc(c,p.cat);inc(b,p.brand);
   }
   if(!pending.length)break;
   attempts+=pending.length;
   const valid=await Promise.all(pending.map(async p=>{try{return await isValid(p)}catch{return false}}));
-  pending.forEach((p,i)=>{if(valid[i]){selected.push(p);inc(cats,p.cat);inc(brands,p.brand)}});
+  pending.forEach((p,i)=>{if(valid[i]){selected.push(p);models.add(series(p));inc(types,p.sub);inc(tones,tone(p));inc(cats,p.cat);inc(brands,p.brand)}});
  }
  return selected;
 }

@@ -79,3 +79,11 @@ console.log('Checked refill thresholds, independent review counts, legacy votes,
  assert(!product({...example,imageUrl:example.imageUrl.replace('urbndata.com','example.invalid')}));
  assert(!product({...example,url:example.url+'&a=b'}));
 }
+
+{
+ const sofas=['Cove 2-Piece Modular Sectional Right, Oatmeal','Cove 4-Piece Modular Sectional, Oatmeal','Other Sectional, Left'].map((name,i)=>({...item('S0'+i,'Oatmeal'),name,cat:'S',sub:'sectionals'}));
+ const group=await selectBatch(sofas,50,async()=>true);
+ assert.deepEqual(group.map(p=>p.id),['S00','S02']);
+ const fallback=await selectBatch(sofas,50,async p=>p.id!=='S00');
+ assert.deepEqual(fallback.map(p=>p.id),['S02','S01']);
+}
